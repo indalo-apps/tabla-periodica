@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="5.6">
+<meta name="app-version" content="5.7">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17212d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -606,6 +606,7 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 /* Formular */
 .labres{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--cat);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.enlsvg{display:block;width:100%;height:auto;margin:6px auto;color:var(--ink)}
 .lab-f{font:700 46px/1 var(--f-display);letter-spacing:-.02em}
 .lab-n{font:600 17px var(--f-display)}
 .lab-toks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
@@ -726,11 +727,12 @@ const SCOPES={
 /* ===================== VERSIÓN ===================== */
 const VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"dev";
 /* Iconos de trazo propios (mismo grosor que los de la botonera). Sustituyen a los emojis, que cambian de un móvil a otro. */
-const ICO={'tap': '<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 14"/>', 'swipe': '<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/>', 'zoom': '<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6M7 10h6M10 7v6"/>', 'sliders': '<path d="M4 8h8M16 8h4M4 16h4M12 16h8"/><circle cx="14" cy="8" r="2"/><circle cx="10" cy="16" r="2"/>', 'printer': '<path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 9V4h10v5M7 14h10v6H7z"/>', 'phone': '<path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M12 6.5v6M9.5 10l2.5 2.5 2.5-2.5M11 19h2"/>', 'refresh': '<path d="M20 11A8 8 0 0 0 5.6 7.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.4 3.5L20 15M20 20v-5h-5"/>', 'restart': '<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8M4 3v5h5"/>', 'bulb': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', 'dice': '<rect x="4" y="4" width="16" height="16" rx="3"/><circle class="f" cx="8.5" cy="8.5" r="1.2"/><circle class="f" cx="15.5" cy="15.5" r="1.2"/><circle class="f" cx="12" cy="12" r="1.2"/>', 'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="f" cx="12" cy="12" r="1.3"/>', 'letters': '<circle cx="17.5" cy="15.5" r="3.5"/><path d="M3 19V8.5a3.5 3.5 0 0 1 7 0V19M3 13h7M21 12v7"/>', 'pin': '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'palette': '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle class="f" cx="7.5" cy="11" r="1.1"/><circle class="f" cx="10" cy="7" r="1.1"/><circle class="f" cx="15" cy="7" r="1.1"/>', 'atom': '<circle class="f" cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>', 'trend': '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>', 'flask': '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/>', 'scale': '<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>', 'puzzle': '<path d="M4 7h3a1 1 0 0 0 1-1V5a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1a2 2 0 0 0-4 0v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a2 2 0 0 0 0-4H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1"/>', 'trophy': '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/>', 'star': '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>', 'trash':'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/>',
+const ICO={'bond': '<circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/>', 'tap': '<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 14"/>', 'swipe': '<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/>', 'zoom': '<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6M7 10h6M10 7v6"/>', 'sliders': '<path d="M4 8h8M16 8h4M4 16h4M12 16h8"/><circle cx="14" cy="8" r="2"/><circle cx="10" cy="16" r="2"/>', 'printer': '<path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 9V4h10v5M7 14h10v6H7z"/>', 'phone': '<path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M12 6.5v6M9.5 10l2.5 2.5 2.5-2.5M11 19h2"/>', 'refresh': '<path d="M20 11A8 8 0 0 0 5.6 7.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.4 3.5L20 15M20 20v-5h-5"/>', 'restart': '<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8M4 3v5h5"/>', 'bulb': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', 'dice': '<rect x="4" y="4" width="16" height="16" rx="3"/><circle class="f" cx="8.5" cy="8.5" r="1.2"/><circle class="f" cx="15.5" cy="15.5" r="1.2"/><circle class="f" cx="12" cy="12" r="1.2"/>', 'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="f" cx="12" cy="12" r="1.3"/>', 'letters': '<circle cx="17.5" cy="15.5" r="3.5"/><path d="M3 19V8.5a3.5 3.5 0 0 1 7 0V19M3 13h7M21 12v7"/>', 'pin': '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'palette': '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle class="f" cx="7.5" cy="11" r="1.1"/><circle class="f" cx="10" cy="7" r="1.1"/><circle class="f" cx="15" cy="7" r="1.1"/>', 'atom': '<circle class="f" cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>', 'trend': '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>', 'flask': '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/>', 'scale': '<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>', 'puzzle': '<path d="M4 7h3a1 1 0 0 0 1-1V5a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1a2 2 0 0 0-4 0v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a2 2 0 0 0 0-4H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1"/>', 'trophy': '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/>', 'star': '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>', 'trash':'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/>',
 'gear': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 function ico(n){return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`}
 // Lo que trae cada versión (lo más nuevo, arriba)
 const NOVEDADES=[
+  ["5.7",["🔗 Nuevo tema «Enlace» en Ponte a prueba: elige dos elementos y mira si forman enlace iónico, covalente o metálico, con el dibujo de los electrones (estructuras de Lewis en las moléculas), la fórmula y las propiedades de la sustancia","❓ Diez preguntas de enlace: qué enlace hay, qué propiedades tiene cada tipo, cuántos pares de electrones se comparten y qué pasa con los electrones de valencia"]],
   ["5.6",["🔬 Ficha: la explicación de las excepciones al diagrama de Moeller es ahora exacta (Nb, Ru, Rh y Pt no son casos de orbitales semillenos o llenos) y se corrige la configuración del laurencio","🧪 Metal o no metal: el gas noble ya no tiene dos respuestas posibles","⚡ Iones de transición: la ficha y el test incluyen Zn²⁺, Ag⁺, hierro(II) y (III), cobre(I) y (II), plomo(II) e H⁺, como en Formular","⚖️ Fichas de Li, B, Mg, Cl, Cu y Br: de dónde sale su masa atómica (media de isótopos). Las masas entre paréntesis se explican","📈 Propiedades periódicas: la respuesta explica también el porqué (carga nuclear y capas)","⚗️ Formular: HCl, HBr, HI, HF y H₂S muestran también su nombre en disolución (ácido clorhídrico…)","🌙 Tabla ampliada en modo oscuro: los nombres de las casillas se leen con más contraste"]],
   ["5.5.1",["🔣 Quitadas las formas que se añadieron a cada familia en la 5.5: las casillas vuelven a distinguirse solo por el color"]],
   ["5.5",["📱 En el móvil, la tabla se abre ya en «Ampliada», con casillas grandes (si prefieres «Reducida», se recuerda tu elección)","🧭 Portada más limpia: solo un aviso a la vez (primero instalar; después, cómo usar la tabla), y el de «Toca un elemento…» desaparece con el primer toque","📏 «Reducida» y «Ampliada» son botones de 44 puntos, y el icono del aviso de instalar queda a la izquierda del título"]],
@@ -1227,6 +1229,218 @@ function renderMol(){
   molResult();
 }
 
+/* ===================== ENLACE QUÍMICO ===================== */
+// Electronegatividad de Pauling de los elementos que se pueden elegir
+const ENX={H:2.20,Li:.98,Na:.93,K:.82,Mg:1.31,Ca:1.00,Al:1.61,Fe:1.83,Cu:1.90,Si:1.90,C:2.55,N:3.04,O:3.44,F:3.98,P:2.19,S:2.58,Cl:3.16,Br:2.96,I:2.66};
+const ENL_EL=["Li","Na","K","Mg","Ca","Al","Fe","Cu","H","C","N","O","F","Cl","Br","I","S","P","Si","Ne"];
+const ENL_METALES=["Li","Na","K","Mg","Ca","Al","Fe","Cu"];
+const rep_=(s,o,n)=>Array.from({length:n},()=>[s,o]);
+// Moléculas sencillas: átomo central, átomos unidos (símbolo, orden del enlace) y estado a 25 °C
+const COV=[
+  {f:"H2",n:"hidrógeno",c:"H",l:rep_("H",1,1),st:"Gas"},{f:"F2",n:"flúor",c:"F",l:rep_("F",1,1),st:"Gas"},
+  {f:"Cl2",n:"cloro",c:"Cl",l:rep_("Cl",1,1),st:"Gas"},{f:"Br2",n:"bromo",c:"Br",l:rep_("Br",1,1),st:"Líquido"},
+  {f:"I2",n:"yodo",c:"I",l:rep_("I",1,1),st:"Sólido"},{f:"O2",n:"oxígeno",c:"O",l:rep_("O",2,1),st:"Gas"},
+  {f:"N2",n:"nitrógeno",c:"N",l:rep_("N",3,1),st:"Gas"},
+  {f:"HF",n:"fluoruro de hidrógeno",c:"F",l:rep_("H",1,1),st:"Gas"},{f:"HCl",n:"cloruro de hidrógeno",c:"Cl",l:rep_("H",1,1),st:"Gas"},
+  {f:"HBr",n:"bromuro de hidrógeno",c:"Br",l:rep_("H",1,1),st:"Gas"},{f:"HI",n:"yoduro de hidrógeno",c:"I",l:rep_("H",1,1),st:"Gas"},
+  {f:"H2O",n:"agua",c:"O",l:rep_("H",1,2),st:"Líquido"},{f:"H2S",n:"sulfuro de hidrógeno",c:"S",l:rep_("H",1,2),st:"Gas"},
+  {f:"NH3",n:"amoniaco",c:"N",l:rep_("H",1,3),st:"Gas"},{f:"PH3",n:"fosfano (fosfina)",c:"P",l:rep_("H",1,3),st:"Gas"},
+  {f:"CH4",n:"metano",c:"C",l:rep_("H",1,4),st:"Gas"},{f:"CO2",n:"dióxido de carbono",c:"C",l:rep_("O",2,2),st:"Gas"},
+  {f:"CS2",n:"disulfuro de carbono",c:"C",l:rep_("S",2,2),st:"Líquido"},{f:"CCl4",n:"tetracloruro de carbono",c:"C",l:rep_("Cl",1,4),st:"Líquido"},
+  {f:"NF3",n:"trifluoruro de nitrógeno",c:"N",l:rep_("F",1,3),st:"Gas"},{f:"PCl3",n:"tricloruro de fósforo",c:"P",l:rep_("Cl",1,3),st:"Líquido"},
+  {f:"OF2",n:"difluoruro de oxígeno",c:"O",l:rep_("F",1,2),st:"Gas"}];
+const pairKey=(a,b)=>[a,b].sort().join(",");
+const COVMAP={};COV.forEach(m=>{const s=[...new Set([m.c,...m.l.map(x=>x[0])])];COVMAP[pairKey(s[0],s[s.length-1])]=m});
+// Redes covalentes: no hay moléculas sueltas
+const RET={"C,C":{f:"C",n:"diamante",syms:["C"],st:"Sólido"},"Si,Si":{f:"Si",n:"silicio",syms:["Si"],st:"Sólido"},"O,Si":{f:"SiO2",n:"dióxido de silicio (cuarzo)",syms:["Si","O"],st:"Sólido"}};
+const covPairs=m=>m.l.reduce((t,x)=>t+x[1],0);
+const fmEN=x=>x.toFixed(2).replace(".",",");
+// Resultado de unir dos elementos (null si no es un caso de 4º)
+function enlace(sa,sb){
+  const a=BYS[sa],b=BYS[sb],ma=kindOf(a)==="Metal",mb=kindOf(b)==="Metal";
+  const en=ENX[sa]!=null&&ENX[sb]!=null?Math.abs(ENX[sa]-ENX[sb]):null;
+  if(a.c==="gn"||b.c==="gn")return {t:"no",a,b,en:null,ng:a.c==="gn"?a:b};
+  if(ma&&mb)return {t:"met",a,b,en};
+  if(ma!==mb){
+    const m=ma?a:b,x=ma?b:a,ai=ANIONS.findIndex(q=>!q.poly&&q.z===x.z);
+    if(ai<0)return null;
+    const ks=CATIONS.map((c,ci)=>c[0]===m.z&&okPair(ci,ai)?compound(ci,ai):null).filter(Boolean);
+    return ks.length?{t:"ion",a,b,m,x,ks,en}:null;
+  }
+  const k=pairKey(sa,sb);
+  if(COVMAP[k])return {t:"cov",a,b,mol:COVMAP[k],en};
+  if(RET[k])return {t:"ret",a,b,ret:RET[k],en};
+  return null;
+}
+/* Dibujos (SVG sencillos; todo con líneas, puntos y texto, nunca solo color) */
+const SVGO=(w,h,label,maxw)=>`<svg class="enlsvg" viewBox="0 0 ${w} ${h}" style="max-width:${maxw||w}px" role="img" aria-label="${label}" fill="currentColor" xmlns="http://www.w3.org/2000/svg">`;
+const SYMT=(x,y,t,s)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:700 ${s||30}px var(--f-display)">${t}</text>`;
+const DIRV={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
+function lpDots(cx,cy,dir){const [dx,dy]=DIRV[dir],px=-dy,py=dx,x=cx+dx*25,y=cy+dy*25;
+  return `<circle cx="${x+px*5}" cy="${y+py*5}" r="2.7"/><circle cx="${x-px*5}" cy="${y-py*5}" r="2.7"/>`}
+function lewisSVG(m){
+  const val=s=>valence(BYS[s]),n=m.l.length;
+  const slots=n===1?["r"]:n===2?["l","r"]:n===3?["l","r","d"]:["l","r","u","d"];
+  const atoms=[{s:m.c,x:0,y:0,lp:(val(m.c)-covPairs(m))/2,dir:null}];
+  m.l.forEach(([s,o],i)=>atoms.push({s,o,x:DIRV[slots[i]][0]*74,y:DIRV[slots[i]][1]*74,lp:(val(s)-o)/2,dir:slots[i]}));
+  let g="";
+  atoms.slice(1).forEach(a=>{const [dx,dy]=DIRV[a.dir],px=-dy,py=dx,r0=19,r1=74-19,off=a.o===1?[0]:a.o===2?[-4.5,4.5]:[-7,0,7];
+    off.forEach(o=>{g+=`<line x1="${dx*r0+px*o}" y1="${dy*r0+py*o}" x2="${dx*r1+px*o}" y2="${dy*r1+py*o}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`})});
+  atoms.forEach((a,i)=>{
+    g+=SYMT(a.x,a.y,a.s);
+    let dirs=[];
+    if(i===0){const free=["u","d","l","r"].filter(d=>!slots.includes(d));dirs=n===1?(a.lp===1?["l"]:["u","d","l"]):free}
+    else{const perp=a.dir==="l"||a.dir==="r"?["u","d"]:["l","r"];dirs=a.lp===1?[a.dir]:a.lp===2?perp:[...perp,a.dir]}
+    dirs.slice(0,a.lp).forEach(d=>{g+=lpDots(a.x,a.y,d)});
+  });
+  const xs=atoms.map(a=>a.x),ys=atoms.map(a=>a.y),pad=48,x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+  return `<svg class="enlsvg" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" style="max-width:${Math.min(300,x1-x0)}px" role="img" aria-label="Estructura de Lewis de ${m.n}: cada línea es un par de electrones compartido y cada par de puntos, un par sin compartir" fill="currentColor" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+function ionsSVG(k){
+  const seq=[];let c=k.nc,a=k.na;
+  while(c>0||a>0){if(c>0){seq.push({s:BYZ[k.cz].s,q:k.cq,cat:1});c--}if(a>0){seq.push({s:k.a.poly?k.a.f:BYZ[k.a.z].s,q:k.a.q});a--}}
+  const W=84;let g="";
+  seq.forEach((io,i)=>{const cx=W*i+W/2,cy=52;
+    g+=`<path d="M${cx-27} ${cy-30}h-8v60h8M${cx+27} ${cy-30}h8v60h-8" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+    g+=SYMT(cx,cy,io.s,26)+`<text x="${cx+34}" y="${cy-30}" text-anchor="middle" style="font:700 17px var(--f-display)">${ionSup(io.q)}</text>`;
+    if(!io.cat){[[0,-21],[0,21]].forEach(([dx,dy])=>{g+=`<circle cx="${cx+dx-5}" cy="${cy+dy}" r="2.7"/><circle cx="${cx+dx+5}" cy="${cy+dy}" r="2.7"/>`});
+      [[-21,0],[21,0]].forEach(([dx,dy])=>{g+=`<circle cx="${cx+dx}" cy="${cy+dy-5}" r="2.7"/><circle cx="${cx+dx}" cy="${cy+dy+5}" r="2.7"/>`})}});
+  const lab=`Iones de ${k.name}: ${seq.map(i=>i.s+ionSup(i.q)).join(", ")}. Los aniones llevan ocho electrones en su capa de valencia (puntos) y los cationes, ninguno.`;
+  return SVGO(W*seq.length+20,104,lab,Math.min(360,W*seq.length+20)).replace('viewBox="0 0','viewBox="-10 0')+g+"</svg>";
+}
+function metSVG(){
+  let g="";const cols=4,rows=3,S=58;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const cx=S*c+S/2+8,cy=S*r+S/2+8;
+    g+=`<circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>`+SYMT(cx,cy+1,"+",24);
+    if(c<cols-1&&r<rows-1)g+=`<circle cx="${cx+S/2+((r+c)%2?-8:8)}" cy="${cy+S/2+((r*c)%2?7:-7)}" r="2.8"/>`;
+    if(c<cols-1)g+=`<circle cx="${cx+S/2}" cy="${cy+(r%2?9:-9)}" r="2.8"/>`;
+    if(r<rows-1)g+=`<circle cx="${cx+(c%2?-9:9)}" cy="${cy+S/2}" r="2.8"/>`}
+  return SVGO(S*cols+16,S*rows+16,"Metal: iones positivos (círculos con +) rodeados de electrones libres (puntos)",300)+g+"</svg>";
+}
+function retSVG(rt){
+  let g="";const S=62,n=3,two=rt.syms.length===2;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){const cx=S*c+S/2+8,cy=S*r+S/2+8;
+    if(c<n-1)g+=`<line x1="${cx}" y1="${cy}" x2="${cx+S}" y2="${cy}" stroke="currentColor" stroke-width="3"/>`;
+    if(r<n-1)g+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+S}" stroke="currentColor" stroke-width="3"/>`}
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){const cx=S*c+S/2+8,cy=S*r+S/2+8,s=two?rt.syms[(r+c)%2]:rt.syms[0];
+    g+=`<circle cx="${cx}" cy="${cy}" r="18" style="fill:var(--surface);stroke:currentColor;stroke-width:2.5"/><g style="fill:currentColor">${SYMT(cx,cy+1,s,18)}</g>`}
+  return SVGO(S*n+16,S*n+16,`Red covalente de ${rt.n}: cada átomo unido a sus vecinos por enlaces covalentes, sin moléculas sueltas`,240)+g+"</svg>";
+}
+/* Qué se enseña de cada resultado */
+function enlView(r){
+  const pl=(q,u)=>q+" "+(q>1?u+"s":u);
+  let badge,f,n,svg="",why,props;
+  const enRow=r.en!=null&&r.a.s!==r.b.s?`${r.a.s} ${fmEN(ENX[r.a.s])} · ${r.b.s} ${fmEN(ENX[r.b.s])} → diferencia ${fmEN(r.en)}`:null;
+  if(r.t==="ion"){const k=r.ks[0];
+    badge="Enlace iónico";f=k.formula;n=cap(k.name);svg=ionsSVG(k);
+    why=`<b>Metal + no metal.</b> ${cap(el_(r.m))} cede ${pl(k.cq,"electrón").replace("electróns","electrones")} y ${el_(r.x)} gana ${pl(-k.a.q,"electrón").replace("electróns","electrones")}: se forman ${catLabel(k.cz,k.cq)} y ${anLabel(k.a)}, que se atraen y se ordenan en una red cristalina.<br><span class="muted">${fNum(k.nc)}${catLabel(k.cz,k.cq)} + ${fNum(k.na)}${anLabel(k.a)} → ${k.formula} (carga total 0)</span>`;
+    if(r.ks.length>1)why+=`<br><span class="muted">${cap(el_(r.m))} puede formar más de un ion, por eso también existe ${r.ks.slice(1).map(x=>x.formula+" ("+x.name+")").join(" y ")}.</span>`;
+    if(r.en!=null&&r.en<1.6)why+=`<br><span class="muted">La diferencia de electronegatividad es pequeña: el enlace tiene también carácter covalente (como en el AlCl₃). En 4º se trata como iónico.</span>`;
+    props=[["Estado a 25 °C","Sólido cristalino"],["Punto de fusión","Alto (cientos de °C)"],["Conduce la electricidad","Solo disuelto o fundido; en sólido, no"],["Dureza","Duro pero frágil: se rompe al golpearlo"],["Disolución en agua","Muchos se disuelven en agua y otros no (MgO, Al₂O₃)",1]];
+  }else if(r.t==="cov"){const m=r.mol,mx=Math.max(...m.l.map(x=>x[1])),P=covPairs(m);
+    badge="Enlace covalente";f=prettyF(m.f);n=cap(m.n);svg=lewisSVG(m);
+    const other=m.l[0][0];let pol="";
+    if(m.c!==other||m.l.some(x=>x[0]!==m.c)){const ec=ENX[m.c],eo=ENX[other],d=Math.abs(ec-eo);
+      pol=d<.4?` El reparto es casi igual: enlace apolar.`:` Enlace polar: los electrones compartidos se acercan al más electronegativo (${ec>eo?m.c:other}).`}
+    else pol=" Los dos átomos son iguales: reparto igual (apolar).";
+    why=`<b>No metal + no metal.</b> Ninguno cede electrones con facilidad, así que los comparten y cada átomo completa su capa (8 electrones; 2 el H). Se comparten ${pl(P,"par")} de electrones${mx===2?" (enlace doble)":mx===3?" (enlace triple)":""}.${pol}`;
+    props=[["Estado a 25 °C",m.st],["Punto de fusión","Bajo"],["Conduce la electricidad","En general, no"],["Disolución en agua","Depende: las polares (H₂O, HCl, NH₃) se disuelven; las apolares (CH₄, O₂), poco",1]];
+  }else if(r.t==="ret"){const rt=r.ret;
+    badge="Enlace covalente (red)";f=prettyF(rt.f);n=cap(rt.n);svg=retSVG(rt);
+    why=`<b>No metal + no metal, pero en red.</b> Cada átomo se une a sus vecinos con enlaces covalentes y forma una red gigante: no hay moléculas sueltas, por eso las propiedades son muy distintas de las de ${"H₂O o CO₂"}.`;
+    props=[["Estado a 25 °C","Sólido"],["Punto de fusión","Muy alto"],["Dureza",rt.f==="Si"?"Duro y quebradizo":"Muy duro"],["Conduce la electricidad",rt.f==="C"?"No (el grafito, otra forma del carbono, sí)":rt.f==="Si"?"Poco (es un semiconductor)":"No"]];
+  }else if(r.t==="met"){
+    const same=r.a.s===r.b.s;badge="Enlace metálico";f=same?r.a.s:`${r.a.s} + ${r.b.s}`;n=same?cap(r.a.n):"Aleación (mezcla de metales)";svg=metSVG();
+    why=`<b>Metal + metal.</b> Los átomos ceden sus electrones de valencia a una nube común: quedan iones positivos rodeados de electrones libres que se mueven por todo el metal.`;
+    props=[["Estado a 25 °C","Sólido"],["Punto de fusión","Variable (Na 98 °C, Fe 1538 °C)"],["Conduce la electricidad","Sí, también en sólido: los electrones son libres"],["Aspecto","Brillo metálico; dúctil y maleable"]];
+  }else{
+    badge="No forman enlace";f=r.ng.s;n=cap(r.ng.n)+" (gas noble)";
+    why=`<b>Gas noble.</b> Tiene la capa de valencia completa (8 electrones; 2 el He), así que no necesita ganar, ceder ni compartir: no se une con ${r.a===r.ng?(r.b===r.ng?"otros átomos":el_(r.b)):el_(r.a)}.`;
+    props=[["Estado a 25 °C","Gas de átomos sueltos"],["Conduce la electricidad","No"],["Reactividad","Casi nula"]];
+  }
+  if(enRow)props.unshift(["Electronegatividad",enRow,1]);
+  return {badge,f,n,svg,why,props};
+}
+function renderEnl(){
+  let A=PREF.ea||"Na",B=PREF.eb||"Cl";
+  if(!ENL_EL.includes(A))A="Na";
+  if(!ENL_EL.includes(B)||!enlace(A,B))B=ENL_EL.find(x=>enlace(A,x))||"Cl";
+  PREF.ea=A;PREF.eb=B;
+  const r=enlace(A,B),V=enlView(r);
+  const chip=(s,role)=>{const e=BYS[s],ok=role==="a"||!!enlace(A,s);
+    return `<button class="ionchip k-${e.c}" data-e${role}="${s}" aria-pressed="${(role==="a"?A:B)===s}" ${ok?"":"disabled"} aria-label="${s}, ${e.n}">${s}</button>`};
+  const big=V.f.replace(/<[^>]+>/g,"").length>7?' style="font-size:30px"':"";
+  main.innerHTML=`<section class="view gut"><div class="quiz">
+    <div class="tmhead"><div><span class="eyebrow">Cómo se unen los átomos</span><h2>Enlace</h2></div><button class="xexit" id="tm-home" aria-label="Volver a los temas">✕</button></div>
+    <p class="muted" style="margin:0">Elige dos elementos: verás qué enlace forman, cómo se reparten los electrones y cómo será la sustancia.</p>
+    <div class="labres k-poly" role="status" aria-live="polite">
+      <span class="pill">${V.badge}</span>
+      <div class="lab-f"${big}>${V.f}</div>
+      <div class="lab-n">${V.n}</div>
+      ${V.svg}
+      <p class="lab-e">${V.why}</p>
+    </div>
+    <dl class="facts" style="margin-top:0">${V.props.map(([k,v,w])=>`<div${w?' class="wide"':""}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <div class="qgroup"><span class="ctl-l">1. Primer elemento</span><div class="ionrow">${ENL_EL.map(s=>chip(s,"a")).join("")}</div></div>
+    <div class="qgroup"><span class="ctl-l">2. Segundo elemento</span><div class="ionrow">${ENL_EL.map(s=>chip(s,"b")).join("")}</div></div>
+    <p class="muted" style="margin:0;font-size:13px">Van en este orden: metales, no metales y el gas noble neón. Los elementos apagados no forman una sustancia habitual con el primero. Regla de 4º: metal + no metal → iónico · no metal + no metal → covalente · metal + metal → metálico · los gases nobles no se unen.</p>
+    <button class="btn block" id="enl-quiz">Ponerme a prueba: 10 preguntas</button>
+  </div></section>`;
+}
+/* Preguntas */
+const ENL_OPTS=["Iónico","Covalente","Metálico","No forman enlace"];
+const enlName=t=>t==="ion"?"Iónico":t==="met"?"Metálico":t==="no"?"No forman enlace":"Covalente";
+const ENL_FRASE={ion:"Un átomo cede electrones y el otro los gana",cov:"Los átomos comparten pares de electrones",met:"Los electrones de valencia se mueven libres entre los átomos",no:"Los átomos no se unen: ya tienen la capa de valencia completa"};
+let ENL_POOL=null;
+function enlPool(){
+  if(ENL_POOL)return ENL_POOL;const L=[];
+  ENL_METALES.forEach(m=>["F","Cl","Br","I","O","S","N","P"].forEach(x=>{const r=enlace(m,x);if(r&&r.en>=1.7)r.ks.forEach(k=>L.push({t:"ion",a:BYS[m],b:BYS[x],f:k.formula,n:k.name}))}));
+  COV.forEach(m=>L.push({t:"cov",a:BYS[m.c],b:BYS[m.l[0][0]],f:prettyF(m.f),n:m.n,mol:m}));
+  Object.values(RET).forEach(rt=>L.push({t:"cov",ret:1,a:BYS[rt.syms[0]],b:BYS[rt.syms[rt.syms.length-1]],f:prettyF(rt.f),n:rt.n}));
+  ENL_METALES.forEach(m=>L.push({t:"met",a:BYS[m],b:BYS[m],f:m,n:BYS[m].n.toLowerCase()}));
+  [["Fe","Cu"],["Na","K"],["Al","Mg"]].forEach(([x,y])=>L.push({t:"met",a:BYS[x],b:BYS[y]}));
+  ["Na","Cl","O","Ca"].forEach(x=>L.push({t:"no",a:BYS.Ne,b:BYS[x]}));L.push({t:"no",a:BYS.Ne,b:BYS.Ne,f:"Ne",n:"neón"});
+  return ENL_POOL=L;
+}
+function enlWhy(e){
+  if(e.t==="ion")return `Metal (${e.a.s}) + no metal (${e.b.s}): el metal cede electrones y el no metal los gana → enlace <b>iónico</b>.`;
+  if(e.t==="met")return `Metal + metal: los electrones de valencia forman una nube común → enlace <b>metálico</b>.`;
+  if(e.t==="no")return `${e.a.c==="gn"?e.a.n:e.b.n} es un gas noble: tiene la capa de valencia completa y <b>no forma enlaces</b>.`;
+  return `No metal (${e.a.s}) + no metal (${e.b.s}): comparten electrones → enlace <b>covalente</b>${e.ret?", en una red gigante":""}.`;
+}
+const ENL_CLUES=[
+  ["Es un sólido frágil, de punto de fusión alto. No conduce la electricidad en estado sólido, pero sí disuelto o fundido.","ion","Los iones solo se mueven (y llevan la corriente) cuando la red se rompe al fundir o disolver."],
+  ["Es un sólido brillante y dúctil que conduce la electricidad también en estado sólido.","met","Solo en un metal hay electrones libres que se mueven aunque esté sólido."],
+  ["Es un gas a temperatura ambiente, de punto de fusión muy bajo, y no conduce la electricidad.","cov","Son moléculas pequeñas con fuerzas débiles entre ellas: gases, líquidos o sólidos blandos."],
+  ["Es un sólido muy duro, de punto de fusión altísimo, que no conduce la electricidad.","cov","Una red gigante de enlaces covalentes (como el diamante o el cuarzo) es muy dura y casi imposible de fundir."],
+  ["Es un líquido de punto de ebullición bajo y no conduce la electricidad.","cov","Las sustancias covalentes moleculares tienen puntos de fusión y ebullición bajos y no tienen cargas que se muevan."],
+  ["Es un gas formado por átomos sueltos que casi no reacciona con nada.","no","Los gases nobles tienen la capa de valencia completa y no se unen."],
+  ["Se rompe al golpearlo, tiene un punto de fusión alto y disuelto en agua conduce la corriente.","ion","Cristal de iones: frágil, de punto de fusión alto y con iones libres al disolverse."]
+];
+function buildEnl(){
+  const P=enlPool(),v=Math.floor(Math.random()*5),pick=a=>a[Math.floor(Math.random()*a.length)];
+  const tile=e=>`<div class="qbig k-${e.c}" style="font-size:40px;padding:6px 14px">${e.s}</div>`;
+  let prompt,show,correct,opts,expl,z=11;
+  const fix=()=>({t:"enl",z,prompt,show,opts:shuffle(opts.slice(0,4)),correct,expl,picked:null,mono:false,noRec:true});
+  if(v===0){const e=pick(P);z=e.a.z;
+    show=`<div style="display:flex;gap:12px;align-items:center">${tile(e.a)}<span class="muted" style="font-weight:700">+</span>${tile(e.b)}</div>`;
+    prompt=e.a===e.b?`¿Qué enlace hay entre dos átomos de ${e.a.n.toLowerCase()}?`:`¿Qué enlace se forma entre ${el_(e.a)} y ${el_(e.b)}?`;
+    correct=enlName(e.t);opts=ENL_OPTS;expl=enlWhy(e);return fix()}
+  if(v===1){const e=pick(P.filter(x=>x.f));z=e.a.z;
+    show=`<div class="qbig" style="font-size:40px;padding:6px 18px;background:var(--surface-2)">${e.f}</div><div class="muted">${e.n}</div>`;
+    prompt="¿Qué enlace hay entre los átomos de esta sustancia?";correct=enlName(e.t);opts=ENL_OPTS;expl=enlWhy(e);return fix()}
+  if(v===2){const [txt,t,why]=pick(ENL_CLUES);show=`<div class="qname" style="font-size:19px;line-height:1.35;text-align:left">${txt}</div>`;
+    prompt="¿Qué enlace tiene esta sustancia?";correct=enlName(t);opts=ENL_OPTS;expl=why;return fix()}
+  if(v===3){const e=pick(COV),n=covPairs(e);z=BYS[e.c].z;
+    show=`<div class="qbig" style="font-size:40px;padding:6px 18px;background:var(--surface-2)">${prettyF(e.f)}</div><div class="muted">${e.n}</div>`;
+    prompt="¿Cuántos pares de electrones se comparten en total en esta molécula?";correct=String(n);
+    opts=[correct,...pickOthers(correct,[...new Set([n-1,n+1,n+2,n+3,n*2])].filter(x=>x>0&&x!==n&&x<=8).map(String),3)];
+    expl=`Cada línea del dibujo es un par compartido: en total <b>${n}</b>. Los puntos son pares que no se comparten.<div style="margin-top:6px">${lewisSVG(e)}</div>`;return fix()}
+  const e=pick(P.filter(x=>x.f));z=e.a.z;
+  show=`<div class="qbig" style="font-size:40px;padding:6px 18px;background:var(--surface-2)">${e.f}</div><div class="muted">${e.n}</div>`;
+  const tt=e.t;prompt="¿Qué pasa con los electrones de valencia en esta sustancia?";correct=ENL_FRASE[tt];opts=Object.values(ENL_FRASE);expl=enlWhy(e);return fix();
+}
+
 /* Quién descubrió cada elemento (👩‍🔬 = participó o se honra a una científica) */
 const DISC={"1": "Henry Cavendish, 1766", "2": "Pierre Janssen y Norman Lockyer, en la luz del Sol, 1868", "3": "Johan August Arfwedson, 1817", "4": "Louis-Nicolas Vauquelin, 1798", "5": "Gay-Lussac y Thénard, y Humphry Davy, 1808", "6": "Conocido desde la Antigüedad", "7": "Daniel Rutherford, 1772", "8": "Carl Wilhelm Scheele y Joseph Priestley, 1771–1774", "9": "Henri Moissan lo aisló en 1886", "10": "William Ramsay y Morris Travers, 1898", "11": "Humphry Davy, 1807", "12": "Humphry Davy lo aisló en 1808", "13": "Hans Christian Ørsted, 1825", "14": "Jöns Jacob Berzelius, 1824", "15": "Hennig Brand, 1669", "16": "Conocido desde la Antigüedad", "17": "Carl Wilhelm Scheele, 1774", "18": "Lord Rayleigh y William Ramsay, 1894", "19": "Humphry Davy, 1807", "20": "Humphry Davy, 1808", "21": "Lars Fredrik Nilson, 1879", "22": "William Gregor, 1791", "23": "Andrés Manuel del Río, en México, 1801 (redescubierto por Nils Sefström en 1830)", "24": "Louis-Nicolas Vauquelin, 1797", "25": "Johan Gottlieb Gahn, 1774", "26": "Conocido desde la Antigüedad", "27": "Georg Brandt, 1735", "28": "Axel Fredrik Cronstedt, 1751", "29": "Conocido desde la Antigüedad", "30": "Conocido en la India desde la Edad Media; Andreas Marggraf lo aisló en Europa en 1746", "31": "Paul-Émile Lecoq de Boisbaudran, 1875", "32": "Clemens Winkler, 1886", "33": "Alberto Magno, hacia 1250", "34": "Jöns Jacob Berzelius, 1817", "35": "Antoine-Jérôme Balard y Carl Löwig, 1825–1826", "36": "William Ramsay y Morris Travers, 1898", "37": "Robert Bunsen y Gustav Kirchhoff, 1861", "38": "Adair Crawford, 1790 (Humphry Davy lo aisló en 1808)", "39": "Johan Gadolin, 1794", "40": "Martin Heinrich Klaproth, 1789", "41": "Charles Hatchett, 1801", "42": "Carl Wilhelm Scheele, 1778", "43": "Carlo Perrier y Emilio Segrè, 1937: el primer elemento obtenido artificialmente", "44": "Karl Ernst Claus, 1844", "45": "William Hyde Wollaston, 1803", "46": "William Hyde Wollaston, 1802", "47": "Conocido desde la Antigüedad", "48": "Friedrich Stromeyer, 1817", "49": "Ferdinand Reich y Theodor Richter, 1863", "50": "Conocido desde la Antigüedad", "51": "Conocido desde la Antigüedad", "52": "Franz-Joseph Müller von Reichenstein, 1782", "53": "Bernard Courtois, 1811", "54": "William Ramsay y Morris Travers, 1898", "55": "Robert Bunsen y Gustav Kirchhoff, 1860", "56": "Humphry Davy lo aisló en 1808", "57": "Carl Gustaf Mosander, 1839", "58": "Jöns Jacob Berzelius y Wilhelm Hisinger, y Martin Klaproth, 1803", "61": "Jacob Marinsky, Lawrence Glendenin y Charles Coryell, 1945", "62": "Paul-Émile Lecoq de Boisbaudran, 1879", "63": "Eugène-Anatole Demarçay, 1901", "64": "Jean Charles Galissard de Marignac, 1880", "72": "Dirk Coster y George de Hevesy, 1923", "73": "Anders Gustaf Ekeberg, 1802", "74": "Los hermanos Juan José y Fausto Elhuyar, en Bergara (España), 1783", "75": "Ida Noddack, Walter Noddack y Otto Berg, 1925", "76": "Smithson Tennant, 1803", "77": "Smithson Tennant, 1803", "78": "El español Antonio de Ulloa lo describió en 1748", "79": "Conocido desde la Antigüedad", "80": "Conocido desde la Antigüedad", "81": "William Crookes, 1861", "82": "Conocido desde la Antigüedad", "83": "Conocido desde la Edad Media", "84": "Marie Curie y Pierre Curie, 1898. Marie lo llamó así por Polonia, su país", "85": "Dale Corson, Kenneth MacKenzie y Emilio Segrè, 1940", "86": "Friedrich Ernst Dorn, 1900", "87": "Marguerite Perey, 1939", "88": "Marie Curie y Pierre Curie, 1898", "89": "André-Louis Debierne, 1899", "90": "Jöns Jacob Berzelius, 1829", "91": "Kasimir Fajans y Oswald Göhring (1913), y Lise Meitner y Otto Hahn (1918)", "92": "Martin Heinrich Klaproth, 1789", "93": "Edwin McMillan y Philip Abelson, 1940", "94": "Glenn Seaborg y su equipo, 1940", "95": "Glenn Seaborg y su equipo, 1944", "96": "Glenn Seaborg, Ralph James y Albert Ghiorso, 1944. Su nombre honra a Marie y Pierre Curie", "97": "Equipo de Glenn Seaborg en Berkeley, 1949", "98": "Equipo de Glenn Seaborg en Berkeley, 1950", "99": "En los restos de la primera bomba de hidrógeno, 1952", "100": "En los restos de la primera bomba de hidrógeno, 1952", "101": "Albert Ghiorso, Glenn Seaborg y su equipo, 1955", "106": "Equipo de Albert Ghiorso en Berkeley, 1974. Su nombre honra a Glenn Seaborg", "109": "Laboratorio GSI de Darmstadt (Alemania), 1982. Su nombre honra a la física Lise Meitner", "113": "Laboratorio RIKEN (Japón), 2004", "118": "Laboratorios de Dubna (Rusia) y Livermore (EE. UU.), 2002. Su nombre honra a Yuri Oganessian"};
 const DISC_W=new Set([75,84,87,88,91,96,109]);
@@ -1350,10 +1564,10 @@ function renderFichas(){
 function flashAnswer(ok){record(FL.deck[FL.i],ok);if(ok)FL.known++;else if(FL.deck.length-FL.i>4){FL.deck.splice(FL.i+4+Math.floor(Math.random()*4),0,FL.deck[FL.i])}FL.i++;FL.flipped=false;renderFichas()}
 
 /* ===================== TEST ===================== */
-const QTYPES={mol:"Cantidad de sustancia",part:"Partículas del átomo",form:"Formulación",place:"Colocar en la tabla",ion:"Iones",trend:"Propiedades periódicas",s2n:"Símbolo → nombre",n2s:"Nombre → símbolo",fam:"Familia",kind:"Metal o no metal",pos:"Posición en la tabla",gp:"Grupo y periodo",conf:"Configuración electrónica"};
+const QTYPES={mol:"Cantidad de sustancia",enl:"Enlace químico",part:"Partículas del átomo",form:"Formulación",place:"Colocar en la tabla",ion:"Iones",trend:"Propiedades periódicas",s2n:"Símbolo → nombre",n2s:"Nombre → símbolo",fam:"Familia",kind:"Metal o no metal",pos:"Posición en la tabla",gp:"Grupo y periodo",conf:"Configuración electrónica"};
 const ROUND=10;
 const TOPICS=[["names","letters","Nombres y símbolos","Fe → hierro",["s2n","n2s"]],["pos","pin","Posición","Grupo y periodo",["place","pos","gp"]],["fam","palette","Familias","¿Halógeno?",["fam","kind"]],["atom","atom","El átomo","Protones, electrones…",["part","conf","ion"]],["props","trend","Propiedades","¿Cuál es mayor?",["trend"]]];
-const QGROUPS=[["Nombres y símbolos",["s2n","n2s"]],["Posición en la tabla",["place","pos","gp"]],["Familias y tipos",["fam","kind"]],["Estructura del átomo",["part","conf","ion"]],["Propiedades",["trend"]],["Formulación",["form"]],["Cantidad de sustancia",["mol"]]];
+const QGROUPS=[["Nombres y símbolos",["s2n","n2s"]],["Posición en la tabla",["place","pos","gp"]],["Familias y tipos",["fam","kind"]],["Estructura del átomo",["part","conf","ion"]],["Propiedades",["trend"]],["Enlace químico",["enl"]],["Formulación",["form"]],["Cantidad de sustancia",["mol"]]];
 let QZ=null;
 function pickOthers(answer,cands,n,prefer){
   const out=[],seen=new Set([answer]);
@@ -1374,6 +1588,7 @@ function makeQuestion(){
     if(t==="trend"){const tp=trendPair();if(tp)return buildTrend(tp);continue}
     if(t==="form")return buildForm();
     if(t==="mol")return buildMol();
+    if(t==="enl")return buildEnl();
     if(!cands.length)continue;
     const e=weightedPick(cands);
     if(QZ&&QZ.recent.includes(e.z)&&cands.length>4)continue;
@@ -1481,6 +1696,7 @@ function renderTest(){
   if(!QZ&&PREF.tmode==="fill"){renderFill();return}
   if(!QZ&&PREF.tmode==="lab"){renderLab();return}
   if(!QZ&&PREF.tmode==="mol"){renderMol();return}
+  if(!QZ&&PREF.tmode==="enl"){renderEnl();return}
   if(!QZ&&PREF.tmode!=="custom"){
     main.innerHTML=`<section class="view gut"><div class="quiz">
       <div style="display:flex;flex-direction:column;gap:4px"><h2>Ponte a prueba</h2>
@@ -1488,6 +1704,7 @@ function renderTest(){
       <div class="topics">
         <button class="topic mix" data-topic="mix"><span class="ic" aria-hidden="true">${ico("target")}</span><span><b>Todo mezclado</b><small>Más preguntas de lo que fallas</small></span></button>
         ${TOPICS.map(([k,ic,t,ex])=>`<button class="topic" data-topic="${k}"><span class="ic" aria-hidden="true">${ico(ic)}</span><b>${t}</b><span class="ex">${ex}</span></button>`).join("")}
+        <button class="topic" data-topic="enl"><span class="ic" aria-hidden="true">${ico("bond")}</span><b>Enlace</b><span class="ex">Na + Cl → iónico</span></button>
         <button class="topic" data-topic="lab"><span class="ic" aria-hidden="true">${ico("flask")}</span><b>Formular</b><span class="ex">Ca²⁺ + Cl⁻ → CaCl₂</span></button>
         <button class="topic" data-topic="mol"><span class="ic" aria-hidden="true">${ico("scale")}</span><b>Moles</b><span class="ex">Gramos ↔ mol</span></button>
         <button class="topic" data-topic="fill"><span class="ic" aria-hidden="true">${ico("puzzle")}</span><b>Rellenar familias</b><span class="ex">Tabla muda</span></button>
@@ -1836,6 +2053,7 @@ main.addEventListener("click",ev=>{
   if(t.closest("#qz-again")){startQuiz(QZ&&QZ.types,QZ&&QZ.title);return}
   if(b=t.closest("[data-topic]")){const k=b.dataset.topic;
     if(k==="mol"){PREF.tmode="mol";savePref();renderTest();SC.scrollTop=0;return}
+    if(k==="enl"){PREF.tmode="enl";savePref();renderTest();SC.scrollTop=0;return}
     if(k==="lab"){PREF.tmode="lab";savePref();renderTest();SC.scrollTop=0;return}
     if(k==="fill"){PREF.tmode="fill";savePref();FILL=null;renderTest();SC.scrollTop=0;return}
     if(k==="mix"){startQuiz(Object.keys(QTYPES),"Todo mezclado");return}
@@ -1844,6 +2062,9 @@ main.addEventListener("click",ev=>{
   if(b=t.closest("[data-fa]")){PREF.fa=+b.dataset.fa;savePref();renderLab();return}
   if(b=t.closest("[data-molf]")){const f=$("#mol-f");if(f){f.value=b.dataset.molf;molResult()}return}
   if(t.closest("#mol-quiz")){startQuiz(["mol"],"Moles");return}
+  if(b=t.closest("[data-ea]")){PREF.ea=b.dataset.ea;savePref();renderEnl();return}
+  if(b=t.closest("[data-eb]")){PREF.eb=b.dataset.eb;savePref();renderEnl();return}
+  if(t.closest("#enl-quiz")){startQuiz(["enl"],"Enlace químico");return}
   if(t.closest("#lab-quiz")){startQuiz(["form"],"Formulación");return}
   if(t.closest("#tm-custom")){PREF.tmode="custom";savePref();renderTest();SC.scrollTop=0;return}
   if(t.closest("#tm-home")){PREF.tmode="home";savePref();FILL=null;renderTest();SC.scrollTop=0;return}
