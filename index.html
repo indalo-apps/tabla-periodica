@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="5.3.1">
+<meta name="app-version" content="5.4">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17212d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -355,6 +355,10 @@ nav.tabs{flex:none;background:var(--surface);border-bottom:1px solid var(--line)
 .gear{flex:none;width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
 #gear{margin-right:-10px}
 #find{margin-right:-6px}
+.ico{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.ico .f{fill:currentColor;stroke:none}
+.btn .ico,.lnk .ico,.tipbox .ico,.install-banner b .ico{margin-right:.4em}
+.topic .ic .ico{width:24px;height:24px}.topic:not(.mix) .ic{color:var(--accent)}
 .gear svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gear:active{background:var(--surface-2)}
 .sheet:focus{outline:none}
@@ -720,8 +724,12 @@ const SCOPES={
 
 /* ===================== VERSIÓN ===================== */
 const VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"dev";
+/* Iconos de trazo propios (mismo grosor que los de la botonera). Sustituyen a los emojis, que cambian de un móvil a otro. */
+const ICO={'tap': '<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7l-.2-.3c-.3-.5-1.4-2.4-3.3-5.7a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 14"/>', 'swipe': '<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/>', 'zoom': '<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6M7 10h6M10 7v6"/>', 'sliders': '<path d="M4 8h8M16 8h4M4 16h4M12 16h8"/><circle cx="14" cy="8" r="2"/><circle cx="10" cy="16" r="2"/>', 'printer': '<path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 9V4h10v5M7 14h10v6H7z"/>', 'phone': '<path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M12 6.5v6M9.5 10l2.5 2.5 2.5-2.5M11 19h2"/>', 'refresh': '<path d="M20 11A8 8 0 0 0 5.6 7.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.4 3.5L20 15M20 20v-5h-5"/>', 'restart': '<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8M4 3v5h5"/>', 'bulb': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', 'dice': '<rect x="4" y="4" width="16" height="16" rx="3"/><circle class="f" cx="8.5" cy="8.5" r="1.2"/><circle class="f" cx="15.5" cy="15.5" r="1.2"/><circle class="f" cx="12" cy="12" r="1.2"/>', 'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="f" cx="12" cy="12" r="1.3"/>', 'letters': '<circle cx="17.5" cy="15.5" r="3.5"/><path d="M3 19V8.5a3.5 3.5 0 0 1 7 0V19M3 13h7M21 12v7"/>', 'pin': '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'palette': '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle class="f" cx="7.5" cy="11" r="1.1"/><circle class="f" cx="10" cy="7" r="1.1"/><circle class="f" cx="15" cy="7" r="1.1"/>', 'atom': '<circle class="f" cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>', 'trend': '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>', 'flask': '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/>', 'scale': '<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>', 'puzzle': '<path d="M4 7h3a1 1 0 0 0 1-1V5a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1a2 2 0 0 0-4 0v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a2 2 0 0 0 0-4H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1"/>', 'trophy': '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/>', 'star': '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>', 'gear': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+function ico(n){return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`}
 // Lo que trae cada versión (lo más nuevo, arriba)
 const NOVEDADES=[
+  ["5.4",["🎨 Iconos de trazo propios en los avisos y los botones (Opciones, imprimir, Pista, Buscar actualizaciones y los temas del test), en lugar de emojis que cambian de un móvil a otro"]],
   ["5.3.1",["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"]],
   ["5.3",["⚛️ Ficha: protones, neutrones y electrones del isótopo más común; nuevas preguntas de partículas en «El átomo»","⚗️ Formular: hidróxidos, oxosales (nitratos, carbonatos, sulfatos, fosfatos) y ácidos (HCl, H₂SO₄…)","⚖️ Nuevo tema «Moles»: calcula la masa molar de cualquier fórmula y pasa de gramos a moles y partículas, con ejercicios","👩‍🔬 Ficha: quién descubrió cada elemento, destacando a las científicas"]],
   ["5.2",["⚗️ Formular: solo compuestos habituales (sin nitruros ni fosfuros de metales de transición, ni CuF, CuI₂ o FeI₃); los aniones que no combinan aparecen apagados"]],
@@ -881,13 +889,13 @@ function renderTabla(){
     : [["Metales",["am","at","mt","mp","lan","act"]],["Semimetales",["sm"]],["No metales",["nm","hal","gn"]]].map(([t,ks])=>`<div class="leg-g"><span class="ctl-l">${t}</span><div class="legend">${ks.map(k=>`<button class="chip rect k-${k}" data-cat="${k}" aria-pressed="${filterCat===k}"><span class="sw" style="background:var(--cat)"></span>${CATS[k]}</button>`).join("")}</div></div>`).join("");
   main.innerHTML=`<section class="view gut">
     ${installBannerHTML()}
-    ${store.get("tp-tip-hide",0)?"":`<div class="tipbox"><span>👆 Toca un elemento para ver su ficha.<br>☝️ Desliza el dedo hacia un lado por la tabla para verlos en grande.<br>🔍 Pulsa «Ampliada» si prefieres casillas más grandes.</span><button class="x" id="tip-x" aria-label="Cerrar">×</button></div>`}
+    ${store.get("tp-tip-hide",0)?"":`<div class="tipbox"><span>${ico("tap")}Toca un elemento para ver su ficha.<br>${ico("swipe")}Desliza el dedo hacia un lado por la tabla para verlos en grande.<br>${ico("zoom")}Pulsa «Ampliada» si prefieres casillas más grandes.</span><button class="x" id="tip-x" aria-label="Cerrar">×</button></div>`}
     ${show!=="s"||PREF.color==="lv"?`<div class="modechip">${show==="z"?"Viendo: solo números":show==="n"?"Viendo: tabla muda":""}${show!=="s"&&PREF.color==="lv"?" · ":""}${PREF.color==="lv"?"Colores: mi progreso":""} <button id="mode-reset">Volver a lo normal</button></div>`:""}
     ${filterCat?`<div class="filterbar k-${filterCat}" role="status">${CATS[filterCat]} (${E.filter(x=>x.c===filterCat).length})<button class="xexit" id="filter-x" aria-label="Quitar el resaltado">✕</button></div>`:""}
     <div class="zoom-box">
       ${big?`<p class="bighint">↔︎ Desliza la tabla a los lados para ver el resto.</p>`:""}
       <div class="pt-scroll${big?" isbig":" scrub"}" id="ptz"><div class="pt-wrap full${big?" big":""}" id="ptw" style="--z:${ZOOM}">${tbl}</div></div>
-      <div class="tbl-bar"><div class="sizeseg" role="group" aria-label="Tamaño de la tabla"><button data-size="r" aria-pressed="${!big}">Reducida</button><button data-size="a" aria-pressed="${big}">Ampliada</button></div><button class="btn ghost" id="tbl-opts">⚙︎ Opciones</button></div>
+      <div class="tbl-bar"><div class="sizeseg" role="group" aria-label="Tamaño de la tabla"><button data-size="r" aria-pressed="${!big}">Reducida</button><button data-size="a" aria-pressed="${big}">Ampliada</button></div><button class="btn ghost" id="tbl-opts">${ico("sliders")}Opciones</button></div>
     </div>
     ${legend}
     <p class="muted" style="margin:0;font-size:13px">${PREF.color==="lv"?"Cada color indica cuánto te sabes ese elemento.":show==="n"?"Tabla muda: intenta recordar cada casilla antes de tocarla.":show==="z"?"Solo números: ¿sabes qué símbolo va en cada casilla? Tócala para comprobarlo.":"Toca una familia de la leyenda para resaltarla en la tabla."}</p>
@@ -993,7 +1001,7 @@ function openTableOpts(){
       <div class="seg" role="group"><button data-show="s" aria-pressed="${show==="s"}">Símbolo</button><button data-show="z" aria-pressed="${show==="z"}">Número</button><button data-show="n" aria-pressed="${show==="n"}">Nada</button></div>
       <p class="muted" style="margin:0;font-size:13px">Para repasar: con «Número» o «Nada», intenta recordar cada elemento y tócalo para comprobarlo.</p></div>
     <div class="set-group"><h3>Imprimir o guardar en PDF</h3>
-      <div class="printbtns"><button class="btn ghost" data-print="muda">🖨 Tabla muda</button><button class="btn ghost" data-print="num">🖨 Con números</button><button class="btn ghost" data-print="sol">🖨 Solución</button></div>
+      <div class="printbtns"><button class="btn ghost" data-print="muda">${ico("printer")}Tabla muda</button><button class="btn ghost" data-print="num">${ico("printer")}Con números</button><button class="btn ghost" data-print="sol">${ico("printer")}Solución</button></div>
       <p class="muted" style="margin:0;font-size:13px">Se abre la ventana de imprimir. Para tener un PDF, elige «Guardar como PDF» (en el iPhone: Compartir → Guardar en Archivos).</p></div>
   </div></div>`;
   s.hidden=false;sheetShown();
@@ -1306,7 +1314,7 @@ function flashAnswer(ok){record(FL.deck[FL.i],ok);if(ok)FL.known++;else if(FL.de
 /* ===================== TEST ===================== */
 const QTYPES={mol:"Cantidad de sustancia",part:"Partículas del átomo",form:"Formulación",place:"Colocar en la tabla",ion:"Iones",trend:"Propiedades periódicas",s2n:"Símbolo → nombre",n2s:"Nombre → símbolo",fam:"Familia",kind:"Metal o no metal",pos:"Posición en la tabla",gp:"Grupo y periodo",conf:"Configuración electrónica"};
 const ROUND=10;
-const TOPICS=[["names","🔤","Nombres y símbolos","Fe → hierro",["s2n","n2s"]],["pos","📍","Posición","Grupo y periodo",["place","pos","gp"]],["fam","🎨","Familias","¿Halógeno?",["fam","kind"]],["atom","⚛️","El átomo","Protones, electrones…",["part","conf","ion"]],["props","📈","Propiedades","¿Cuál es mayor?",["trend"]]];
+const TOPICS=[["names","letters","Nombres y símbolos","Fe → hierro",["s2n","n2s"]],["pos","pin","Posición","Grupo y periodo",["place","pos","gp"]],["fam","palette","Familias","¿Halógeno?",["fam","kind"]],["atom","atom","El átomo","Protones, electrones…",["part","conf","ion"]],["props","trend","Propiedades","¿Cuál es mayor?",["trend"]]];
 const QGROUPS=[["Nombres y símbolos",["s2n","n2s"]],["Posición en la tabla",["place","pos","gp"]],["Familias y tipos",["fam","kind"]],["Estructura del átomo",["part","conf","ion"]],["Propiedades",["trend"]],["Formulación",["form"]],["Cantidad de sustancia",["mol"]]];
 let QZ=null;
 function pickOthers(answer,cands,n,prefer){
@@ -1430,13 +1438,13 @@ function renderTest(){
       <div style="display:flex;flex-direction:column;gap:4px"><h2>Ponte a prueba</h2>
       <p class="muted" style="margin:0">Toca un tema para empezar una ronda de ${ROUND} preguntas.</p></div>
       <div class="topics">
-        <button class="topic mix" data-topic="mix"><span class="ic" aria-hidden="true">🎯</span><span><b>Todo mezclado</b><small>Más preguntas de lo que fallas</small></span></button>
-        ${TOPICS.map(([k,ic,t,ex])=>`<button class="topic" data-topic="${k}"><span class="ic" aria-hidden="true">${ic}</span><b>${t}</b><span class="ex">${ex}</span></button>`).join("")}
-        <button class="topic" data-topic="lab"><span class="ic" aria-hidden="true">⚗️</span><b>Formular</b><span class="ex">Ca²⁺ + Cl⁻ → CaCl₂</span></button>
-        <button class="topic" data-topic="mol"><span class="ic" aria-hidden="true">⚖️</span><b>Moles</b><span class="ex">Gramos ↔ mol</span></button>
-        <button class="topic" data-topic="fill"><span class="ic" aria-hidden="true">🧩</span><b>Rellenar familias</b><span class="ex">Tabla muda</span></button>
+        <button class="topic mix" data-topic="mix"><span class="ic" aria-hidden="true">${ico("target")}</span><span><b>Todo mezclado</b><small>Más preguntas de lo que fallas</small></span></button>
+        ${TOPICS.map(([k,ic,t,ex])=>`<button class="topic" data-topic="${k}"><span class="ic" aria-hidden="true">${ico(ic)}</span><b>${t}</b><span class="ex">${ex}</span></button>`).join("")}
+        <button class="topic" data-topic="lab"><span class="ic" aria-hidden="true">${ico("flask")}</span><b>Formular</b><span class="ex">Ca²⁺ + Cl⁻ → CaCl₂</span></button>
+        <button class="topic" data-topic="mol"><span class="ic" aria-hidden="true">${ico("scale")}</span><b>Moles</b><span class="ex">Gramos ↔ mol</span></button>
+        <button class="topic" data-topic="fill"><span class="ic" aria-hidden="true">${ico("puzzle")}</span><b>Rellenar familias</b><span class="ex">Tabla muda</span></button>
       </div>
-      <button class="lnk" id="tm-custom">⚙︎ Hacer una ronda a mi medida</button>
+      <button class="lnk" id="tm-custom">${ico("sliders")}Hacer una ronda a mi medida</button>
     </div></section>`;return;
   }
   if(!QZ){
@@ -1455,7 +1463,7 @@ function renderTest(){
     if(!QZ.celebrated){QZ.celebrated=true;if(pct===1)confetti(70);else if(pct>=.8)confetti(25)}
     const msg=pct===1?"¡Perfecto! Pleno de aciertos.":pct>=.8?"Muy bien. Ya casi lo tienes.":pct>=.5?"Vas bien. Repasa los fallos y prueba otra vez.":"Hay que repasar. Toca los que has fallado para ver su ficha.";
     main.innerHTML=`<section class="view gut"><div class="quiz"><div class="qcard">
-      <span class="qtype">Resultado</span><div class="score">${pct===1?"🏆 ":pct>=.8?"⭐ ":""}${QZ.score}/${ROUND}</div><p style="margin:0">${msg}</p>
+      <span class="qtype">Resultado</span><div class="score">${pct===1?ico("trophy")+" ":pct>=.8?ico("star")+" ":""}${QZ.score}/${ROUND}</div><p style="margin:0">${msg}</p>
       ${QZ.miss.length?`<span class="eyebrow">Para repasar · toca para ver la ficha</span><div class="miss">${[...new Set(QZ.miss)].map(z=>`<button class="k-${BYZ[z].c}" data-z="${z}">${BYZ[z].s}</button>`).join("")}</div>`:""}
       <div class="row" style="width:100%"><button class="btn ghost" style="flex:1" id="qz-setup">Otro tema</button><button class="btn" style="flex:1" id="qz-again">Otra ronda</button></div>
     </div></div></section>`;return;
@@ -1564,7 +1572,7 @@ function startGame(cat){subShown();ZOOM=1;
   startTicker();
   renderJuego();SC.scrollTop=0;
 }
-function gbtn(k,label,n){const b=GAMEBEST[k];return `<button class="gbtn k-${k}" data-game="${k}"><span class="t">${k==="mix"?"🎲":`<span class="sw" style="background:var(--cat);width:16px;height:16px;border-radius:5px;border:1px solid rgb(0 0 0 / .15)"></span>`}${label}</span><span class="sub ${b===0?"ok":""}">${n} elementos${b===undefined?"":b===0?" · ✓ sin fallos":` · mejor: ${b} fallo${b===1?"":"s"}`}</span></button>`}
+function gbtn(k,label,n){const b=GAMEBEST[k];return `<button class="gbtn k-${k}" data-game="${k}"><span class="t">${k==="mix"?ico("dice"):`<span class="sw" style="background:var(--cat);width:16px;height:16px;border-radius:5px;border:1px solid rgb(0 0 0 / .15)"></span>`}${label}</span><span class="sub ${b===0?"ok":""}">${n} elementos${b===undefined?"":b===0?" · ✓ sin fallos":` · mejor: ${b} fallo${b===1?"":"s"}`}</span></button>`}
 function renderJuego(){
   if(!GAME){
     main.innerHTML=`<section class="view gut"><div class="quiz">
@@ -1585,7 +1593,7 @@ function renderJuego(){
   main.innerHTML=`<section class="view gut">
     <div class="counter"><div class="cinfo"><span><b style="color:var(--ink)">${name}</b> · ${G.placed.size}/${G.items.length}</span><span>${nerr} fallo${nerr===1?"":"s"}${PREF.gtime!==false?` · ⏱ <span id="g-time">${fmtT(gameTime())}</span>`:""}</span></div><button class="xexit" id="g-exit" aria-label="Salir del juego">✕</button></div>
     <div class="bar"><i style="width:${G.placed.size/G.items.length*100}%"></i></div>
-    ${G.done?"":`<div class="gtools"><button class="btn ghost" id="g-restart">↺ Reiniciar</button><button class="btn ghost" id="g-hint">💡 Pista</button></div>`}
+    ${G.done?"":`<div class="gtools"><button class="btn ghost" id="g-restart">${ico("restart")}Reiniciar</button><button class="btn ghost" id="g-hint">${ico("bulb")}Pista</button></div>`}
     <div class="zoom-box game">
       <div class="pt-scroll" id="ptz"><div class="pt-wrap full gwrap" id="ptw" style="--z:${ZOOM}">${tbl}</div></div>
     </div>
@@ -1860,7 +1868,7 @@ function openSettings(){
       <div class="seg" role="group" aria-label="Aspecto">${THEMES.map(([k,l])=>`<button data-theme-set="${k}" aria-pressed="${(PREF.theme||"auto")===k}">${l}</button>`).join("")}</div>
       <p class="muted" style="margin:0;font-size:13px">«Automático» sigue el modo claro u oscuro del móvil.</p></div>
     <div class="set-group"><h3>Instalar en el móvil</h3>
-      ${isStandalone()?`<p class="muted" style="margin:0">✓ Ya la estás usando como app instalada.</p>`:`<button class="btn ghost" id="set-install" style="align-self:flex-start">📲 Cómo añadirla a la pantalla de inicio</button>`}</div>
+      ${isStandalone()?`<p class="muted" style="margin:0">✓ Ya la estás usando como app instalada.</p>`:`<button class="btn ghost" id="set-install" style="align-self:flex-start">${ico("phone")}Cómo añadirla a la pantalla de inicio</button>`}</div>
     <div class="set-group"><h3>Acerca de</h3>
       <div class="about"><img src="icon-192.png" alt="" width="48" height="48"><div><b>Tabla periódica 4º ESO</b><br><span class="muted">Versión ${VERSION}</span></div></div>
       <p style="margin:0">Creada por <b>Adela Moreno Vega</b> y <b>Carlos Moreno Otto</b>.</p>
@@ -1870,7 +1878,7 @@ function openSettings(){
     <div class="set-group"><h3>Versión</h3>
       <p style="margin:0">Tabla periódica 4º ESO · <b>versión ${VERSION}</b></p>
       <p class="muted" style="margin:0;font-size:13px">Se actualiza sola cuando hay una versión nueva.</p>
-      <div class="row"><button class="btn ghost" id="set-upd">🔄 Buscar actualizaciones</button><button class="btn ghost" id="set-nov">Ver novedades</button></div>
+      <div class="row"><button class="btn ghost" id="set-upd">${ico("refresh")}Buscar actualizaciones</button><button class="btn ghost" id="set-nov">Ver novedades</button></div>
       <p class="muted" id="upd-msg" role="status" style="margin:0;font-size:13px">La app lo comprueba sola cada vez que la abres o vuelves a ella.</p></div>
   </div></div>`;
   s.hidden=false;sheetShown();
@@ -1918,7 +1926,7 @@ function installBannerHTML(){
   if(isStandalone()||store.get("tp-install-hide",0))return "";
   if(!IS_IOS&&!IS_ANDROID&&!deferredPrompt)return "";
   return `<div class="install-banner"><span class="ic"><img src="icon-192.png" alt=""></span>
-    <div><b>📲 Instálala en tu móvil</b>Tenla en la pantalla de inicio, como una app.</div>
+    <div><b>${ico("phone")}Instálala en tu móvil</b>Tenla en la pantalla de inicio, como una app.</div>
     <button class="btn" id="ib-how">${deferredPrompt?"Instalar":"Ver cómo"}</button>
     <button class="x" id="ib-x" aria-label="No mostrar más">×</button></div>`;
 }
@@ -1940,7 +1948,7 @@ function openInstall(){
     body=`<p style="margin:12px 0 0">Has abierto el enlace dentro de otra app. Para instalarla, ábrela primero en el navegador:</p>
       <ol class="steps"><li><span>Toca el menú ${DOTS_SVG} o el botón ${SHARE_SVG} de esta pantalla.</span></li>
       <li><span>Elige <b>«Abrir en ${IS_IOS?"Safari":"Chrome"}»</b> (o «Abrir en el navegador»).</span></li>
-      <li><span>Allí, vuelve a tocar <b>⚙️ → Cómo añadirla a la pantalla de inicio</b>.</span></li></ol>`;
+      <li><span>Allí, vuelve a tocar <b>${ico("gear")} → Cómo añadirla a la pantalla de inicio</b>.</span></li></ol>`;
   }else if(IS_IOS){
     const [maj,min]=iosVersion(), dev=IS_IPAD?"iPad":"iPhone";
     const ver=maj?`<p class="hintbox" style="margin:12px 0 0;text-align:left">Tu ${dev} tiene <b>iOS ${maj}${min?"."+min:""}</b>. Estos son los pasos para esa versión.</p>`:"";
