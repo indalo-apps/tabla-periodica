@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="5.5.1">
+<meta name="app-version" content="5.6">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17212d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -148,7 +148,7 @@ nav.tabs{flex:none;background:var(--surface);border-bottom:1px solid var(--line)
 .lbl{font:600 11px var(--f-mono);color:var(--muted);display:flex;align-items:center;justify-content:center}
 .pt.fit .lbl{font-size:max(6px,2.1cqi)}
 .cell{position:relative;border:0;border-radius:5px;background:var(--cat,var(--lv0));padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-width:0;transition:opacity .15s,transform .1s}
-.cell .z{position:absolute;top:3px;left:4px;font:500 11px var(--f-mono);opacity:.8}
+.cell .z{position:absolute;top:3px;left:4px;font:500 11px var(--f-mono);opacity:1}
 .cell .s{font:700 19px var(--f-display);letter-spacing:-.02em;margin-top:8px}
 .cell .n{display:none}
 .pt.fit .cell{border-radius:3px}
@@ -532,7 +532,7 @@ main:focus{outline:none}
 .pt-wrap.big .pt.fit .cell{border-radius:5px;aspect-ratio:1/1.12}
 .pt-wrap.big .pt.fit .cell .z{display:block;font-size:10px;top:3px;left:4px}
 .pt-wrap.big .pt.fit .cell .s{font-size:20px;margin-top:4px;letter-spacing:-.02em}
-.pt-wrap.big .pt.fit .cell .n{display:block;font-size:8.5px;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;opacity:.85}
+.pt-wrap.big .pt.fit .cell .n{display:block;font-size:8.5px;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
 .pt-wrap.big .pt.fit .lbl{font-size:11px}
 .bighint{margin:0 0 6px;font-size:13px;color:var(--muted)}
 /* Versión y actualización */
@@ -700,6 +700,7 @@ function orbitals(z,pure){
   const r=[];let left=z;
   for(const [n,l] of ORDER){if(left<=0)break;const k=Math.min(CAP[l],left);r.push([n,l,k]);left-=k}
   if(!pure&&FEXC[z]){const fi=r.findIndex(o=>o[1]===3&&o[0]===(z<89?4:5));const dn=z<89?5:6;r[fi][2]-=FEXC[z];r.push([dn,2,FEXC[z]])}
+  if(!pure&&z===103){const di=r.findIndex(o=>o[0]===6&&o[1]===2);r[di][2]=0;r.push([7,1,1])}
   if(!pure&&EXC[z]){let di=-1;r.forEach((o,i)=>{if(o[1]===2)di=i});const si=r.findIndex(o=>o[1]===0&&o[0]===r[di][0]+1);r[si][2]-=EXC[z];r[di][2]+=EXC[z]}
   return r;
 }
@@ -730,6 +731,7 @@ const ICO={'tap': '<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11.5v-
 function ico(n){return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`}
 // Lo que trae cada versión (lo más nuevo, arriba)
 const NOVEDADES=[
+  ["5.6",["🔬 Ficha: la explicación de las excepciones al diagrama de Moeller es ahora exacta (Nb, Ru, Rh y Pt no son casos de orbitales semillenos o llenos) y se corrige la configuración del laurencio","🧪 Metal o no metal: el gas noble ya no tiene dos respuestas posibles","⚡ Iones de transición: la ficha y el test incluyen Zn²⁺, Ag⁺, hierro(II) y (III), cobre(I) y (II), plomo(II) e H⁺, como en Formular","⚖️ Fichas de Li, B, Mg, Cl, Cu y Br: de dónde sale su masa atómica (media de isótopos). Las masas entre paréntesis se explican","📈 Propiedades periódicas: la respuesta explica también el porqué (carga nuclear y capas)","⚗️ Formular: HCl, HBr, HI, HF y H₂S muestran también su nombre en disolución (ácido clorhídrico…)","🌙 Tabla ampliada en modo oscuro: los nombres de las casillas se leen con más contraste"]],
   ["5.5.1",["🔣 Quitadas las formas que se añadieron a cada familia en la 5.5: las casillas vuelven a distinguirse solo por el color"]],
   ["5.5",["📱 En el móvil, la tabla se abre ya en «Ampliada», con casillas grandes (si prefieres «Reducida», se recuerda tu elección)","🧭 Portada más limpia: solo un aviso a la vez (primero instalar; después, cómo usar la tabla), y el de «Toca un elemento…» desaparece con el primer toque","📏 «Reducida» y «Ampliada» son botones de 44 puntos, y el icono del aviso de instalar queda a la izquierda del título"]],
   ["5.4.1",["🎨 Iconos de trazo propios en los avisos y los botones (Opciones, imprimir, Pista, Borrar mi progreso, Buscar actualizaciones y los temas del test), en lugar de emojis que cambian de un móvil a otro"]],
@@ -810,13 +812,22 @@ const SC=document.scrollingElement||document.documentElement;
 // Ion más habitual (temario de 4º): grupos 1, 2, Al, y no metales de los grupos 15–17
 const ANION={7:"nitruro",15:"fosfuro",8:"óxido",16:"sulfuro",34:"seleniuro",9:"fluoruro",17:"cloruro",35:"bromuro",53:"yoduro"};
 function ionOf(e){
-  if(e.c==="am")return 1; if(e.c==="at")return 2; if(e.z===13)return 3;
+  if(e.c==="am")return 1; if(e.c==="at")return 2; if(e.z===13)return 3; if(e.z===30)return 2; if(e.z===47)return 1;
   if(e.z===7||e.z===15)return -3; if(e.z===8||e.z===16||e.z===34)return -2; if([9,17,35,53].includes(e.z))return -1;
   return null;
 }
 const ionSup=q=>(Math.abs(q)>1?SUP[Math.abs(q)]:"")+(q>0?"⁺":"⁻");
 const ionStr=(e,q)=>e.s+ionSup(q);
-function ionText(e){const q=ionOf(e);if(q==null)return null;return q>0?`${ionStr(e,q)} (catión ${e.n.toLowerCase()}): pierde ${q} ${q>1?"electrones":"electrón"}`:`${ionStr(e,q)} (anión ${ANION[e.z]}): gana ${-q} ${q<-1?"electrones":"electrón"}`}
+// Metales con más de un ion habitual (se nombran con número romano)
+const MULTI={26:[2,3],29:[1,2]};
+const ROMAN=["","I","II","III","IV"];
+function ionText(e){
+  if(e.z===1)return "H⁺ (catión hidrógeno): pierde su único electrón y queda solo el protón";
+  if(MULTI[e.z]){const qs=MULTI[e.z];return qs.map(q=>`${ionStr(e,q)} (${e.n.toLowerCase()}(${ROMAN[q]}))`).join(" y ")+`: pierde ${qs.join(" o ")} electrones, según el compuesto`}
+  if(e.z===82)return "Pb²⁺ (catión plomo(II)): pierde 2 electrones; también existe Pb⁴⁺ (plomo(IV))";
+  if(e.z===30)return "Zn²⁺ (catión cinc): pierde los 2 electrones del orbital 4s";
+  if(e.z===47)return "Ag⁺ (catión plata): pierde el electrón del orbital 5s";
+  const q=ionOf(e);if(q==null)return null;return q>0?`${ionStr(e,q)} (catión ${e.n.toLowerCase()}): pierde ${q} ${q>1?"electrones":"electrón"}`:`${ionStr(e,q)} (anión ${ANION[e.z]}): gana ${-q} ${q<-1?"electrones":"electrón"}`}
 // Datos reales: electronegatividad (Pauling), 1.ª energía de ionización (kJ/mol), radio atómico (pm)
 const PROP={3:[.98,520,145],4:[1.57,899,105],5:[2.04,801,85],6:[2.55,1086,70],7:[3.04,1402,65],8:[3.44,1314,60],9:[3.98,1681,50],11:[.93,496,180],12:[1.31,738,150],13:[1.61,578,125],14:[1.90,787,110],15:[2.19,1012,100],16:[2.58,1000,100],17:[3.16,1251,100],19:[.82,419,220],20:[1.00,590,180],31:[1.81,579,130],32:[2.01,762,125],33:[2.18,947,115],34:[2.55,941,115],35:[2.96,1140,115],37:[.82,403,235],38:[.95,549,200],49:[1.78,558,155],50:[1.96,709,145],51:[2.05,834,145],52:[2.10,869,140],53:[2.66,1008,140],55:[.79,376,260],56:[.89,503,215]};
 const TPROPS={radio:"mayor radio atómico",en:"mayor electronegatividad",ei:"mayor energía de ionización",met:"más carácter metálico"};
@@ -851,8 +862,12 @@ function trendExpl(t){
     met:sp?"en un periodo, el carácter metálico disminuye hacia la derecha (→)":"en un grupo, el carácter metálico aumenta hacia abajo (↓)",
     en:sp?"en un periodo, la electronegatividad aumenta hacia la derecha (→)":"en un grupo, la electronegatividad disminuye hacia abajo (↓)",
     ei:sp?"en un periodo, la energía de ionización aumenta hacia la derecha (→)":"en un grupo, la energía de ionización disminuye hacia abajo (↓)"}[prop];
+  const why={radio:sp?"Cada elemento hacia la derecha tiene más protones y atrae más a los electrones de la misma capa.":"Cada periodo añade una capa y los electrones externos quedan más lejos del núcleo.",
+    met:sp?"Hacia la derecha el átomo atrae más a sus electrones y le cuesta más cederlos.":"Hacia abajo los electrones externos están más lejos del núcleo y se ceden con más facilidad.",
+    en:sp?"Hacia la derecha hay más carga nuclear y el átomo atrae con más fuerza los electrones del enlace.":"Hacia abajo hay más capas y el núcleo atrae menos a los electrones del enlace.",
+    ei:sp?"Hacia la derecha el electrón más externo está más atraído y cuesta más arrancarlo.":"Hacia abajo el electrón más externo está más lejos del núcleo y se arranca con más facilidad."}[prop];
   const val={radio:z=>PROP[z][2]+" pm",en:z=>String(PROP[z][0]).replace(".",","),ei:z=>PROP[z][1]+" kJ/mol",met:null}[prop];
-  return `${a.s} y ${b.s} ${where}: ${rule}. Por eso es el <b>${ans.n.toLowerCase()} (${ans.s})</b>${val?` (${val(ans.z)} frente a ${val(o.z)})`:""}.`;
+  return `${a.s} y ${b.s} ${where}: ${rule}. Por eso es el <b>${ans.n.toLowerCase()} (${ans.s})</b>${val?` (${val(ans.z)} frente a ${val(o.z)})`:""}. ${why}`;
 }
 
 /* ===================== TABLA ===================== */
@@ -1080,11 +1095,14 @@ const fmla=(cz,a,nc,na)=>BYZ[cz].s+subn(nc)+(a.poly&&na>1?"("+anS(a)+")"+subn(na
 function compound(ci,ai){const [cz,cq]=CATIONS[ci],a=ANIONS[ai],A=-a.q,g=gcd(cq,A),nc=A/g,na=cq/g;
   const name=cz===1?(a.poly?"ácido "+a.acid:a.name+" de hidrógeno"):a.name+" de "+catName(cz,cq);
   return {ci,ai,cz,cq,a,nc,na,formula:fmla(cz,a,nc,na),name}}
+const HIDRACIDO={F:"fluorhídrico",Cl:"clorhídrico",Br:"bromhídrico",I:"yodhídrico",S:"sulfhídrico"};
+const alias=k=>k.cz===1&&!k.a.poly&&HIDRACIDO[k.a.f]?`ácido ${HIDRACIDO[k.a.f]}`:null;
 const fNum=n=>n>1?n+" ":"";
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 function compExpl(k){const c=catLabel(k.cz,k.cq),a=anLabel(k.a),aq=-k.a.q;
   let t=`${c} tiene carga +${k.cq} y ${a} tiene carga −${aq}. Para que el total sea 0 hacen falta ${k.nc} ${k.nc>1?"cationes":"catión"} y ${k.na} ${k.na>1?"aniones":"anión"}: ${k.nc}·(+${k.cq}) + ${k.na}·(−${aq}) = 0 → <b>${k.formula}</b>, ${k.name}.`;
   if(k.a.poly&&k.na>1)t+=` El paréntesis indica que el grupo ${anS(k.a)} se repite ${k.na} veces.`;
+  if(alias(k))t+=` Disuelto en agua se llama <b>${alias(k)}</b>.`;
   if(k.cz===1&&k.a.poly)t+=` Los oxoácidos se nombran «ácido» + la raíz del anión terminada en -ico (${k.a.name} → ${k.a.acid}).`;
   return t}
 function buildForm(){
@@ -1122,14 +1140,14 @@ function renderLab(){
     <p class="muted" style="margin:0">Elige un catión (un metal o el hidrógeno) y un anión. Se unen en la proporción justa para que las cargas sumen 0.</p>
     <div class="labres k-${BYZ[cz].c}" role="status" aria-live="polite">
       <div class="lab-f">${k.formula}</div>
-      <div class="lab-n">${cap(k.name)}</div>
+      <div class="lab-n">${cap(k.name)}</div>${alias(k)?`<div class="muted" style="text-align:center;margin-top:-2px">En disolución: ${alias(k)}</div>`:""}
       <div class="lab-toks">${tokC}${tokA}</div>
       <p class="lab-e">${fNum(k.nc)}${catLabel(cz,cq)} + ${fNum(k.na)}${anLabel(a)} → ${k.formula}<br><span class="muted">Cargas: ${k.nc}·(+${cq}) + ${k.na}·(−${-a.q}) = 0</span></p>
     </div>
     <div class="qgroup"><span class="ctl-l">1. Catión</span><div class="ionrow">${CATIONS.map(cchip).join("")}</div></div>
     <div class="qgroup"><span class="ctl-l">2. Anión de un solo elemento (-uro, óxido)</span><div class="ionrow">${ANIONS.map((x,i)=>x.poly?"":achip(x,i)).join("")}</div></div>
     <div class="qgroup"><span class="ctl-l">Anión de varios elementos (-ato, hidróxido)</span><div class="ionrow">${ANIONS.map((x,i)=>x.poly?achip(x,i):"").join("")}</div></div>
-    <p class="muted" style="margin:0;font-size:13px">Los aniones apagados no forman un compuesto habitual con ese catión. Los números romanos, como en hierro(III), indican la carga del metal cuando puede tener más de una. Con H⁺ se forman los ácidos: HCl (cloruro de hidrógeno), H₂SO₄ (ácido sulfúrico)…</p>
+    <p class="muted" style="margin:0;font-size:13px">Los aniones apagados no forman un compuesto habitual con ese catión. Los números romanos, como en hierro(III), indican la carga del metal cuando puede tener más de una. Con H⁺ se forman los ácidos: HCl (cloruro de hidrógeno; disuelto en agua, ácido clorhídrico), H₂SO₄ (ácido sulfúrico)…</p>
     <button class="btn block" id="lab-quiz">Ponerme a prueba: 10 fórmulas</button>
   </div></section>`;
 }
@@ -1203,7 +1221,7 @@ function renderMol(){
     <div class="molform"><label>Fórmula<input id="mol-f" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(PREF.molf||"H2O").replace(/"/g,"")}"></label><label>Gramos<input id="mol-g" inputmode="decimal" value="${(PREF.molg??"36").toString().replace(/"/g,"")}"></label></div>
     <div class="ionrow">${COMMON.map(([f])=>`<button class="chip rect" data-molf="${f}">${prettyF(f)}</button>`).join("")}</div>
     <div id="mol-out" role="status" aria-live="polite"></div>
-    <p class="muted" style="margin:0;font-size:13px">Masas atómicas redondeadas, como en clase (H = 1, C = 12, O = 16, Cl = 35,5…). n = m / M · 1 mol = ${NA_TXT} partículas.</p>
+    <p class="muted" style="margin:0;font-size:13px">Masas atómicas redondeadas, como en clase (H = 1, C = 12, O = 16…). Cl = 35,5 y Cu = 63,5 son medias de sus isótopos. n = m / M · 1 mol = ${NA_TXT} partículas.</p>
     <button class="btn block" id="mol-quiz">Ponerme a prueba: 10 ejercicios</button>
   </div></section>`;
   molResult();
@@ -1227,7 +1245,7 @@ function factsHTML(e){
     <div><dt>Masa atómica</dt><dd>${mass(e)} u</dd></div>
     <div><dt>Grupo</dt><dd>${e.f?"3 ("+(e.c==="lan"?"lantánidos":"actínidos")+")":e.g}</dd></div>
     <div><dt>Periodo</dt><dd>${e.p}</dd></div>
-    <div><dt>Tipo</dt><dd>${kindOf(e)}</dd></div>
+    <div><dt>Tipo</dt><dd>${kindOf(e)}${e.c==="gn"?" (no metal)":""}</dd></div>
     <div><dt>Estado (25 °C)</dt><dd>${stateOf(e)}${artificial(e)?" · artificial":""}</dd></div>
     ${partHTML(e)}
     <div class="wide"><dt>Configuración electrónica</dt><dd class="mono">${confFull(e.z)}</dd></div>
@@ -1236,10 +1254,25 @@ function factsHTML(e){
     ${ionText(e)?`<div class="wide"><dt>Ion más común</dt><dd>${ionText(e)}</dd></div>`:""}
   </dl>`;
 }
+const ISONOTE={3:"⁷Li 92,4 % y ⁶Li 7,6 %",5:"¹¹B 80,1 % y ¹⁰B 19,9 %",12:"²⁴Mg 79,0 %, ²⁶Mg 11,0 % y ²⁵Mg 10,0 %",17:"³⁵Cl 75,8 % y ³⁷Cl 24,2 %",29:"⁶³Cu 69,2 % y ⁶⁵Cu 30,8 %",35:"⁷⁹Br 50,7 % y ⁸¹Br 49,3 %"};
+// Por qué un electrón cambia de orbital respecto al diagrama de Moeller
+function excNote(z){
+  if(EXC[z]){
+    const sd=z>=72?"6s al 5d":z>=37?"5s al 4d":"4s al 3d";
+    const who=EXC[z]===2?"los dos electrones del":"un electrón pasa del";
+    let why;
+    if(z===24||z===42)why="queda el subnivel d semilleno (d⁵), que es más estable";
+    else if([29,46,47,79].includes(z))why="queda el subnivel d lleno (d¹⁰), que es más estable";
+    else why="las energías de esos dos orbitales son casi iguales y el electrón queda en el d. Aquí no sirve la regla de los orbitales semillenos o llenos: es una excepción que se conoce por los experimentos";
+    return `Excepción al diagrama de Moeller: ${who} orbital ${sd.replace(" al ",EXC[z]===2?" pasan al ":" al ")}: ${why}. Con el diagrama saldría ${confShort(z,true)}.`;
+  }
+  if(FEXC[z]||z===103)return `Excepción al diagrama de Moeller (nivel de Bachillerato): ${z===103?"el último electrón va al orbital 7p y no al 6d":"un electrón pasa de un orbital f a uno d, porque sus energías son casi iguales"}.`;
+  return null;
+}
 function openSheet(z){
   const e=BYZ[z];const s=$("#sheet");
   const lv=level(z);const r=PROG[z];
-  const notes=[ORIGIN[z],FACT[z],EXC[z]?`Excepción al diagrama de Moeller: un electrón ${EXC[z]===2?"(dos en el Pd) pasa":"pasa"} del orbital s al d porque los orbitales d semillenos o llenos son más estables. Con el diagrama saldría ${confShort(z,true)}.`:null].filter(Boolean);
+  const notes=[ORIGIN[z],FACT[z],excNote(z),ISONOTE[z]?`Masa atómica ${mass(e)} u: es la media de sus isótopos (${ISONOTE[z]}), por eso no es un número entero.`:null,/^\(/.test(e.m)?`La masa entre paréntesis es el número másico del isótopo más estable: este elemento no tiene isótopos estables.`:null].filter(Boolean);
   s.innerHTML=`<div class="sheet-bg" data-close="1"><div class="sheet k-${e.c}" role="dialog" aria-modal="true" aria-label="${e.n}">
     <div class="grab"></div>
     <button class="xbtn" data-close="1" aria-label="Cerrar ficha">✕</button>
@@ -1336,7 +1369,7 @@ function makeQuestion(){
     if(t==="fam")cands=P.filter(e=>familyOf(e));
     if(t==="gp")cands=P.filter(e=>!e.f);
     if(t==="conf")cands=P.filter(e=>e.z<=56&&!EXC[e.z]);
-    if(t==="ion")cands=P.filter(e=>ionOf(e)!=null);
+    if(t==="ion")cands=P.filter(e=>ionOf(e)!=null||MULTI[e.z]);
     if(t==="part")cands=P.filter(e=>e.z<=56&&e.z!==43);
     if(t==="trend"){const tp=trendPair();if(tp)return buildTrend(tp);continue}
     if(t==="form")return buildForm();
@@ -1348,6 +1381,7 @@ function makeQuestion(){
   }
   return buildQ("s2n",weightedPick(P),P);
 }
+const el_=e=>(e.z===47?"la ":"el ")+e.n.toLowerCase(), del_=e=>(e.z===47?"de la ":"del ")+e.n.toLowerCase();
 function buildQ(t,e,P){
   let prompt,opts,correct,expl,show="";
   const names=P.length>=4?P:E;
@@ -1359,16 +1393,16 @@ function buildQ(t,e,P){
     correct=e.s;show=`<div class="qname">${e.n}</div>`;prompt="¿Cuál es su símbolo?";
     const sim=E.filter(x=>x.s[0]===e.s[0]||x.s[0]===e.n[0].toUpperCase()||x.n[0]===e.n[0]).map(x=>x.s);
     opts=[correct,...pickOthers(correct,names.map(x=>x.s),3,sim)];
-    expl=`El símbolo del ${e.n.toLowerCase()} es <b>${e.s}</b>.`;
+    expl=`El símbolo ${del_(e)} es <b>${e.s}</b>.`;
   }else if(t==="fam"){
-    correct=familyOf(e);show=`<div class="qbig k-${e.c}">${e.s}</div>`;prompt=`¿A qué familia pertenece el ${e.n.toLowerCase()}?`;
+    correct=familyOf(e);show=`<div class="qbig k-${e.c}">${e.s}</div>`;prompt=`¿A qué familia pertenece ${el_(e)}?`;
     const all=[...Object.values(FAM),"Metales de transición"];
     opts=[correct,...pickOthers(correct,all,3,e.g<=2||e.g>=13?all.filter(f=>f!=="Metales de transición"):null)];
     expl=`${e.n} (${e.s}) está en ${e.f?"el bloque f":"el grupo "+e.g}: <b>${correct.toLowerCase()}</b>.`;
   }else if(t==="kind"){
     correct=kindOf(e);show=`<div class="qbig k-${e.c}">${e.s}</div><div class="muted">${e.n}</div>`;prompt="¿Qué tipo de elemento es?";
-    opts=["Metal","No metal","Semimetal","Gas noble"];
-    expl=`${e.n} es ${correct==="Gas noble"?"un gas noble":"un "+correct.toLowerCase()}${e.c==="sm"?": tiene propiedades intermedias entre metales y no metales":""}${e.z===1?": aunque está en el grupo 1, no es un metal":""}.`;
+    opts=e.c==="gn"?["Metal","Semimetal","Halógeno","Gas noble"]:["Metal","No metal","Semimetal","Gas noble"];
+    expl=`${e.n} es ${correct==="Gas noble"?"un gas noble (un no metal con la capa de valencia completa, por eso casi no reacciona)":"un "+correct.toLowerCase()}${e.c==="sm"?": tiene propiedades intermedias entre metales y no metales":""}${e.z===1?": aunque está en el grupo 1, no es un metal":""}.`;
   }else if(t==="pos"){
     correct=e.z;prompt="¿Qué elemento ocupa la casilla marcada?";
     show=`<div class="mini pt-wrap">${tableHTML({fit:true,cellFn:(x,p)=>`<span class="cell${x.z===e.z?" target":""}" style="grid-column:${p.col};grid-row:${p.row}">${x.z===e.z?'<span class="s">?</span>':""}</span>`})}</div>`;
@@ -1376,11 +1410,20 @@ function buildQ(t,e,P){
     opts=[correct,...pickOthers(correct,E.filter(x=>Math.abs(x.z-e.z)<12).map(x=>x.z),3,near)];
     expl=`Es el <b>${e.n.toLowerCase()} (${e.s})</b>: ${e.f?(e.c==="lan"?"lantánidos":"actínidos")+", periodo "+e.p:"grupo "+e.g+", periodo "+e.p}.`;
   }else if(t==="ion"){
-    const q=ionOf(e);correct=ionStr(e,q);show=`<div class="qbig k-${e.c}">${e.s}</div><div class="muted">${e.n}</div>`;prompt=`¿Qué ion forma el ${e.n.toLowerCase()}?`;
+    if(MULTI[e.z]){
+      const qs=MULTI[e.z],q=qs[Math.floor(Math.random()*qs.length)];correct=ionStr(e,q);
+      show=`<div class="qbig k-${e.c}">${e.s}</div><div class="muted">${e.n}</div>`;prompt=`¿Cuál es el ion ${e.n.toLowerCase()}(${ROMAN[q]})?`;
+      const alt=[...qs.filter(x=>x!==q),q+1,q-1,q+2].filter(x=>x>0&&x<=4&&x!==q).map(x=>ionStr(e,x));
+      opts=[correct,...pickOthers(correct,[...new Set(alt)],3,alt.filter(x=>x.length<=3))];
+      expl=`El número romano indica la carga del ion: ${e.n.toLowerCase()}(${ROMAN[q]}) es <b>${correct}</b>, porque el átomo pierde ${q} ${q>1?"electrones":"electrón"}. Este metal puede formar más de un ion (${qs.map(x=>ionStr(e,x)).join(" y ")}).`;
+      return {t,z:e.z,prompt,show,opts:shuffle(opts.slice(0,4)),correct,expl,picked:null,mono:false};
+    }
+    const q=ionOf(e);correct=ionStr(e,q);show=`<div class="qbig k-${e.c}">${e.s}</div><div class="muted">${e.n}</div>`;prompt=`¿Qué ion forma ${el_(e)}?`;
     const alt=[-q,q+(q>0?1:-1),q-(q>0?1:-1),q>0?q+2:q-2].filter(x=>x!==0&&Math.abs(x)<=4&&x!==q).map(x=>ionStr(e,x));
     opts=[correct,...pickOthers(correct,alt,3)];
     const v=valence(e);
-    expl=q>0?`Tiene ${v} ${v>1?"electrones":"electrón"} de valencia: ${v>1?"los pierde":"lo pierde"} y queda con la configuración del gas noble anterior → <b>${correct}</b> (catión ${e.n.toLowerCase()}).`
+    expl=v==null?`El átomo de ${e.n.toLowerCase()} pierde ${q} ${q>1?"electrones":"electrón"} (${q>1?"los del":"el del"} orbital ${e.z===30?"4s":"5s"}) → <b>${correct}</b> (catión ${e.n.toLowerCase()}).`
+      :q>0?`Tiene ${v} ${v>1?"electrones":"electrón"} de valencia: ${v>1?"los pierde":"lo pierde"} y queda con la configuración del gas noble anterior → <b>${correct}</b> (catión ${e.n.toLowerCase()}).`
       :`Tiene ${v} electrones de valencia: gana ${-q} para completar 8 (como el gas noble siguiente) → <b>${correct}</b> (anión ${ANION[e.z]}).`;
   }else if(t==="part"){
     const A=isoA(e),N=A-e.z,q=ionOf(e),v=q!=null&&Math.random()<.34?2:Math.floor(Math.random()*2);
@@ -1399,7 +1442,7 @@ function buildQ(t,e,P){
       expl=`El átomo neutro tiene ${e.z} electrones. ${q>0?`Al perder ${q}`:`Al ganar ${-q}`} queda con ${e.z} ${q>0?"−":"+"} ${Math.abs(q)} = <b>${ne}</b> electrones.`}
   }else if(t==="place"){
     correct=e.z;show=`<div class="qbig k-${e.c}">${e.s}</div><div class="muted">${e.n}</div>`;prompt="Toca su casilla en la tabla";opts=[];
-    expl=`El ${e.n.toLowerCase()} está en ${e.f?"los "+(e.c==="lan"?"lantánidos":"actínidos")+", periodo "+e.p:"el grupo "+e.g+", periodo "+e.p}.`;
+    expl=`${cap(el_(e))} está en ${e.f?"los "+(e.c==="lan"?"lantánidos":"actínidos")+", periodo "+e.p:"el grupo "+e.g+", periodo "+e.p}.`;
   }else if(t==="gp"){
     const lab=(g,p)=>`Grupo ${g} · Periodo ${p}`;
     correct=lab(e.g,e.p);show=`<div class="qbig k-${e.c}">${e.s}</div><div class="muted">${e.n}</div>`;prompt="¿Dónde está en la tabla?";
