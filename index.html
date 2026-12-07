@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="5.4.1">
+<meta name="app-version" content="5.5">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17212d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -357,8 +357,24 @@ nav.tabs{flex:none;background:var(--surface);border-bottom:1px solid var(--line)
 #find{margin-right:-6px}
 .ico{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
 .ico .f{fill:currentColor;stroke:none}
-.btn .ico,.lnk .ico,.tipbox .ico,.install-banner b .ico{margin-right:.4em}
+.btn .ico,.lnk .ico,.tipbox .ico{margin-right:.4em}.install-banner b .ico{margin:.1em 0 0;font-size:1.1em}
 .topic .ic .ico{width:24px;height:24px}.topic:not(.mix) .ic{color:var(--accent)}
+/* Forma de cada familia: segunda pista además del color */
+.k-am{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.5'/%3E%3C/svg%3E")}
+.k-at{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='.8' y='.8' width='8.4' height='8.4'/%3E%3C/svg%3E")}
+.k-mt{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5 5 10 0 5z'/%3E%3C/svg%3E")}
+.k-mp{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .4L10 9.6H0z'/%3E%3C/svg%3E")}
+.k-lan{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.4 0h3.2v3.4H10v3.2H6.6V10H3.4V6.6H0V3.4h3.4z'/%3E%3C/svg%3E")}
+.k-act{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath transform='rotate%2845 5 5%29' d='M3.4 0h3.2v3.4H10v3.2H6.6V10H3.4V6.6H0V3.4h3.4z'/%3E%3C/svg%3E")}
+.k-sm{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.4'/%3E%3Cpath d='M5 1.1a3.9 3.9 0 0 1 0 7.8z'/%3E%3C/svg%3E")}
+.k-nm{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.6' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.7'/%3E%3C/svg%3E")}
+.k-hal{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.2' y='1.2' width='7.6' height='7.6' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.7'/%3E%3C/svg%3E")}
+.k-gn{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.3L9.1 8.9H.9z' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.6'/%3E%3C/svg%3E")}
+.pt-wrap.full:not(.gwrap) .cell::after,.chip .sw::after,.bigtile::after{content:"";position:absolute;right:2px;top:2px;width:max(5px,1.5cqi);height:max(5px,1.5cqi);background:currentColor;opacity:.7;-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat;pointer-events:none}
+.pt-wrap.full.big .cell::after{width:9px;height:9px;right:5px;top:5px}
+.pt.mastery .cell::after{display:none}
+.chip .sw{position:relative}.chip .sw::after{inset:0;margin:auto;width:60%;height:60%;opacity:.8;color:#132030}
+.bigtile{position:relative}.bigtile::after{width:12px;height:12px;right:9px;top:9px}
 .gear svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gear:active{background:var(--surface-2)}
 .sheet:focus{outline:none}
@@ -380,7 +396,7 @@ nav.tabs{flex:none;background:var(--surface);border-bottom:1px solid var(--line)
 .install-banner .ic{flex:none;width:36px;height:36px;border-radius:9px;overflow:hidden}
 .install-banner .ic img{width:100%;height:100%;display:block}
 .install-banner div{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
-.install-banner b{display:block;font-size:14.5px}
+.install-banner b{display:flex;gap:6px;align-items:flex-start;font-size:14.5px}
 .install-banner .btn{padding:10px 14px;font-size:14px;font-weight:700}
 .install-banner .x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:20px}
 .steps{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:st}
@@ -524,7 +540,7 @@ main:focus{outline:none}
 /* Tamaño de la tabla: reducida (cabe entera) / ampliada (casillas grandes, se desliza a los lados) */
 .tbl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .sizeseg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--surface-2);gap:2px}
-.sizeseg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:transparent;font:600 14px var(--f-body);color:var(--muted)}
+.sizeseg button{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;font:600 14px var(--f-body);color:var(--muted)}
 .sizeseg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px -1px rgb(0 0 0 / .25)}
 #ptw.big{width:1000px}
 #ptz.isbig{scroll-snap-type:none;overscroll-behavior-x:contain}
@@ -730,6 +746,7 @@ const ICO={'tap': '<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11.5v-
 function ico(n){return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`}
 // Lo que trae cada versión (lo más nuevo, arriba)
 const NOVEDADES=[
+  ["5.5",["📱 En el móvil, la tabla se abre ya en «Ampliada», con casillas grandes (si prefieres «Reducida», se recuerda tu elección)","🧭 Portada más limpia: solo un aviso a la vez (primero instalar; después, cómo usar la tabla), y el de «Toca un elemento…» desaparece con el primer toque","🔣 Cada familia tiene también su forma (círculo, cuadrado, rombo, triángulo, cruz…) en la casilla, la leyenda y la ficha, para distinguirlas sin depender del color","📏 «Reducida» y «Ampliada» son botones de 44 puntos, y el icono del aviso de instalar queda a la izquierda del título"]],
   ["5.4.1",["🎨 Iconos de trazo propios en los avisos y los botones (Opciones, imprimir, Pista, Borrar mi progreso, Buscar actualizaciones y los temas del test), en lugar de emojis que cambian de un móvil a otro"]],
   ["5.3.1",["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"]],
   ["5.3",["⚛️ Ficha: protones, neutrones y electrones del isótopo más común; nuevas preguntas de partículas en «El átomo»","⚗️ Formular: hidróxidos, oxosales (nitratos, carbonatos, sulfatos, fosfatos) y ácidos (HCl, H₂SO₄…)","⚖️ Nuevo tema «Moles»: calcula la masa molar de cualquier fórmula y pasa de gramos a moles y partículas, con ejercicios","👩‍🔬 Ficha: quién descubrió cada elemento, destacando a las científicas"]],
@@ -783,6 +800,7 @@ const verCmp=(a,b)=>{const x=a.split(".").map(Number),y=b.split(".").map(Number)
 /* ===================== ESTADO ===================== */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let PROG=store.get("tp-prog-v1",{});
+function isBig(){return PREF.size?PREF.size==="a":matchMedia("(max-width:480px)").matches}
 let PREF=Object.assign({scope:"basicos",tab:"tabla",fit:true,color:"cat",hide:false,dir:"s2n",types:["place","s2n","n2s","fam","kind","pos","gp","conf"],tmode:"q"},store.get("tp-pref-v1",{}));
 PREF.scope="todos";
 if(!PREF.v12){PREF.v12=1;if(!PREF.types.includes("place"))PREF.types.unshift("place")}
@@ -874,7 +892,7 @@ function tableHTML({fit=true,cls="",cellFn}){
 function footerHTML(){return `<footer class="foot"><p>${DISCLAIMER}</p><p>© ${new Date().getFullYear()} <b>Adela Moreno Vega</b> y <b>Carlos Moreno Otto</b> · v${VERSION}</p></footer>`}
 function renderTabla(){
   ZOOM=1;
-  const big=PREF.size==="a";
+  const big=isBig();
   const inScope=new Set(pool().map(e=>e.z));
   const show=PREF.show||"s";
   const tbl=tableHTML({fit:true,cls:PREF.color==="lv"?"mastery":"",cellFn:(e,p)=>{
@@ -888,9 +906,10 @@ function renderTabla(){
   const legend=PREF.color==="lv"
     ? `<div class="lvleg">${LVNAME.map((n,i)=>`<span><i style="background:var(--lv${i})"></i>${n}</span>`).join("")}</div>`
     : [["Metales",["am","at","mt","mp","lan","act"]],["Semimetales",["sm"]],["No metales",["nm","hal","gn"]]].map(([t,ks])=>`<div class="leg-g"><span class="ctl-l">${t}</span><div class="legend">${ks.map(k=>`<button class="chip rect k-${k}" data-cat="${k}" aria-pressed="${filterCat===k}"><span class="sw" style="background:var(--cat)"></span>${CATS[k]}</button>`).join("")}</div></div>`).join("");
+  const ibHTML=installBannerHTML();
   main.innerHTML=`<section class="view gut">
-    ${installBannerHTML()}
-    ${store.get("tp-tip-hide",0)?"":`<div class="tipbox"><span>${ico("tap")}Toca un elemento para ver su ficha.<br>${ico("swipe")}Desliza el dedo hacia un lado por la tabla para verlos en grande.<br>${ico("zoom")}Pulsa «Ampliada» si prefieres casillas más grandes.</span><button class="x" id="tip-x" aria-label="Cerrar">×</button></div>`}
+    ${ibHTML}
+    ${ibHTML||store.get("tp-tip-hide",0)?"":`<div class="tipbox"><span>${ico("tap")}Toca un elemento para ver su ficha.<br>${big?"":`<br>${ico("swipe")}Desliza el dedo por la tabla para verlos en grande.<br>${ico("zoom")}Pulsa «Ampliada» para casillas más grandes.`}</span><button class="x" id="tip-x" aria-label="Cerrar">×</button></div>`}
     ${show!=="s"||PREF.color==="lv"?`<div class="modechip">${show==="z"?"Viendo: solo números":show==="n"?"Viendo: tabla muda":""}${show!=="s"&&PREF.color==="lv"?" · ":""}${PREF.color==="lv"?"Colores: mi progreso":""} <button id="mode-reset">Volver a lo normal</button></div>`:""}
     ${filterCat?`<div class="filterbar k-${filterCat}" role="status">${CATS[filterCat]} (${E.filter(x=>x.c===filterCat).length})<button class="xexit" id="filter-x" aria-label="Quitar el resaltado">✕</button></div>`:""}
     <div class="zoom-box">
@@ -1016,7 +1035,7 @@ function openTableOpts(){
   const bubble=()=>{if(!bub){bub=document.createElement("div");bub.id="scrubbub";bub.setAttribute("aria-hidden","true");document.body.appendChild(bub)}return bub};
   const clear=()=>{if(bub)bub.hidden=true;if(hl)hl.classList.remove("scrubhl");hl=null};
   main.addEventListener("pointerdown",ev=>{
-    if(ev.pointerType!=="touch"||PREF.tab!=="tabla"||ZOOM>1.01||PREF.size==="a")return;
+    if(ev.pointerType!=="touch"||PREF.tab!=="tabla"||ZOOM>1.01||isBig())return;
     const c=ev.target.closest("#ptz .cell[data-z]");if(!c)return;
     sc={id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,moved:false};
   });
@@ -1040,7 +1059,7 @@ function openTableOpts(){
   });
   const end=ev=>{
     if(!sc||ev.pointerId!==sc.id)return;const moved=sc.moved,c=hl;sc=null;clear();
-    if(moved&&c){skipClick=true;setTimeout(()=>skipClick=false,450);openSheet(+c.dataset.z)}
+    if(moved&&c){skipClick=true;setTimeout(()=>skipClick=false,450);store.set("tp-tip-hide",1);openSheet(+c.dataset.z)}
   };
   main.addEventListener("pointerup",end);
   main.addEventListener("pointercancel",()=>{sc=null;clear()});
@@ -1766,7 +1785,7 @@ main.addEventListener("toggle",ev=>{if(ev.target.classList&&ev.target.classList.
 main.addEventListener("input",ev=>{if(ev.target.id==="q"){query=ev.target.value;updateResults()}});
 main.addEventListener("click",ev=>{
   const t=ev.target;
-  const zb=t.closest("[data-z]");if(zb&&!t.closest(".mini")){openSheet(+zb.dataset.z);return}
+  const zb=t.closest("[data-z]");if(zb&&!t.closest(".mini")){store.set("tp-tip-hide",1);openSheet(+zb.dataset.z);return}
   let b;
   if(b=t.closest("[data-show]")){PREF.show=b.dataset.show;savePref();renderTabla();return}
   if(t.closest("#tbl-opts")){openTableOpts();return}
